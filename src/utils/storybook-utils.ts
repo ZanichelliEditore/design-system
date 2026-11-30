@@ -12,7 +12,7 @@ enum PALETTES {
   BLUE = "blue",
   YELLOW = "yellow",
   GRAY = "gray",
-  AVATAR = "avatar",
+  AVATAR = "avatar-new",
   SUBJECT = "subject",
 }
 
