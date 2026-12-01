@@ -437,6 +437,7 @@ export class ZSearchbar implements ComponentInterface {
             size={this.size}
             label={this.label}
             htmlAriaLabel={this.htmlAriaLabel || this.placeholder || undefined}
+            autocomplete={"off"}
           />
 
           {!!(

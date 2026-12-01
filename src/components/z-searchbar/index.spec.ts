@@ -71,7 +71,7 @@ describe("Suite test ZSearchbar", () => {
       <z-searchbar htmlid="my-id">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big"></z-input>
+            <z-input htmlid="input-my-id" size="big" autocomplete="off"></z-input>
           </div>
         </mock:shadow-root>
       </z-searchbar>
@@ -87,7 +87,7 @@ describe("Suite test ZSearchbar", () => {
       <z-searchbar class="has-results" htmlid="my-id" autocomplete="true" prevent-submit="true">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big"></z-input>
+            <z-input htmlid="input-my-id" size="big" autocomplete="off"></z-input>
           </div>
         </mock:shadow-root>
       </z-searchbar>
@@ -121,7 +121,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item" label="search" htmlarialabel="search and select option"></z-input>
+            <z-input htmlid="input-my-id" size="big" value="item" label="search" htmlarialabel="search and select option" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id" aria-label="search and select option">
                 ${searchHelper()}
@@ -160,7 +160,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item"></z-input>
+            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id">
                 ${searchHelper()}
@@ -210,7 +210,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item"></z-input>
+            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <div class="item-no-results body-3 mobile-body-4">
                 Non abbiamo trovato risultati per <b>item</b>
@@ -253,7 +253,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item"></z-input>
+            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id">
                 ${searchHelper()}
@@ -275,7 +275,7 @@ describe("Suite test ZSearchbar", () => {
       <z-searchbar class="has-submit" htmlid="my-id" show-search-button="true" size="small">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="small"></z-input>
+            <z-input htmlid="input-my-id" size="small" autocomplete="off"></z-input>
           </div>
           <z-button size="small" variant="primary">CERCA</z-button>
         </mock:shadow-root>
@@ -292,7 +292,7 @@ describe("Suite test ZSearchbar", () => {
       <z-searchbar class="has-submit" htmlid="my-id" show-search-button="true" variant="secondary" search-button-label="cliccami" placeholder="Scrivi qui">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" placeholder="Scrivi qui" htmlarialabel="Scrivi qui"></z-input>
+            <z-input htmlid="input-my-id" size="big" placeholder="Scrivi qui" htmlarialabel="Scrivi qui" autocomplete="off"></z-input>
           </div>
           <z-button size="big" variant="secondary">cliccami</z-button>
         </mock:shadow-root>
@@ -309,7 +309,7 @@ describe("Suite test ZSearchbar", () => {
       <z-searchbar class="has-submit" htmlid="my-id" placeholder="Scrivi qui" show-search-button="true" search-button-icon-only="true">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" htmlarialabel="Scrivi qui" placeholder="Scrivi qui"></z-input>
+            <z-input htmlid="input-my-id" size="big" htmlarialabel="Scrivi qui" placeholder="Scrivi qui" autocomplete="off"></z-input>
           </div>
           <z-button icon="search" size="big" variant="primary" aria-label="CERCA"></z-button>
         </mock:shadow-root>
