@@ -1,5 +1,6 @@
 import type {OptionsConfig} from "@storybook/addon-docs/blocks";
 import type {Args} from "storybook/internal/csf";
+import {expect} from "storybook/test";
 
 type CSSCustomProp = `--${string}`;
 type EnsurePrefix<T extends string, P extends string> = T extends `${P}${string}` ? T : `${P}${T}`;
@@ -204,4 +205,16 @@ export function getColorTokenArgConfig(additionalOptions?: (string | {label: str
  */
 export function extractCSSVars(args: Args): CSSVarsArguments {
   return Object.fromEntries(Object.entries(args).filter(([key]) => key.startsWith("--")));
+}
+
+/**
+ * Creates a partial matcher for a custom event's `detail`, to use in assertions of Storybook interaction tests.
+ * Checks only the provided properties of `detail`, ignoring any other properties.
+ * If a provided property is an object, its contents must match completely.
+ * @param detail Properties expected in the event's `detail`.
+ * @example
+ * await expect(args.onInputChange).toHaveBeenCalledWith(eventWithDetail({value: "hello"}));
+ */
+export function eventWithDetail(detail: object): ReturnType<typeof expect.objectContaining> {
+  return expect.objectContaining({detail: expect.objectContaining(detail)});
 }
