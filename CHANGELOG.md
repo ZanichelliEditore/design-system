@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [21.0.1](https://github.com/ZanichelliEditore/design-system/compare/v21.0.0...v21.0.1) (2026-12-16)
+
+
+### Features
+
+* add new avatar colors ([f5bda94](https://github.com/ZanichelliEditore/design-system/commit/f5bda94a5c6dcc59e1d7bc0aeb5ca6005b21e517))
+* **new-subject-tokens:** add color tokens for chinese and env_territorial_management ([a89cc2c](https://github.com/ZanichelliEditore/design-system/commit/a89cc2cad061366cbe0e54184f7be2a766272f7a))
+
+
+### Bug Fixes
+
+* change avatar colors name ([4519896](https://github.com/ZanichelliEditore/design-system/commit/4519896073d22894fdbfe5521c9f5840761e1cb4))
+
 ## [21.0.0](https://github.com/ZanichelliEditore/design-system/compare/v20.1.0...v21.0.0) (2026-11-06)
 
 
