@@ -1,5 +1,5 @@
-import { g as globalScripts, b as bootstrapLazy } from './index-SFwvdS4t.js';
-export { s as setNonce } from './index-SFwvdS4t.js';
+import { g as globalScripts, b as bootstrapLazy } from './index-D5mu3gGv.js';
+export { s as setNonce } from './index-D5mu3gGv.js';
 
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;

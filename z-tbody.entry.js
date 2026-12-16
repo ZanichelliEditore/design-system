@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-SFwvdS4t.js';
+import { r as registerInstance, h, H as Host } from './index-D5mu3gGv.js';
 
 const stylesCss$1 = () => `:host{display:block;box-sizing:border-box}`;
 
