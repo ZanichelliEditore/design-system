@@ -392,7 +392,7 @@ export const PasswordInteractions = {
     message: false,
   },
   play: async ({canvas, canvasElement, userEvent}) => {
-    const input = canvas.getByLabelText("Password");
+    const input = await canvas.findByLabelText("Password");
     const toggle = canvasElement.querySelector<HTMLButtonElement>(".toggle-password-icon");
 
     await expect(input).toHaveAttribute("type", "password");
@@ -450,10 +450,10 @@ export const RadioAndCheckboxInteractions = {
     </div>
   ),
   play: async ({args, canvas, userEvent}) => {
-    const checkbox = canvas.getByLabelText<HTMLInputElement>("Checkbox");
-    const indeterminateCheckbox = canvas.getByLabelText<HTMLInputElement>("Indeterminate checkbox");
-    const firstRadio = canvas.getByLabelText<HTMLInputElement>("First radio");
-    const secondRadio = canvas.getByLabelText<HTMLInputElement>("Second radio");
+    const checkbox = await canvas.findByLabelText<HTMLInputElement>("Checkbox");
+    const indeterminateCheckbox = await canvas.findByLabelText<HTMLInputElement>("Indeterminate checkbox");
+    const firstRadio = await canvas.findByLabelText<HTMLInputElement>("First radio");
+    const secondRadio = await canvas.findByLabelText<HTMLInputElement>("Second radio");
     const checkboxComponent = checkbox.closest("z-input");
     const indeterminateComponent = indeterminateCheckbox.closest("z-input");
     const firstRadioComponent = firstRadio.closest("z-input");
