@@ -2673,12 +2673,19 @@ declare global {
         new (): HTMLZInfoRevealElement;
     };
     interface HTMLZInputElementEventMap {
-        "inputChange": any;
-        "startTyping": any;
-        "stopTyping": any;
-        "inputCheck": any;
-        "inputFocus": any;
-        "inputBlur": any;
+        "inputChange": {value: string; validity: ValidityState};
+        "startTyping": void;
+        "stopTyping": {value: string; validity: ValidityState};
+        "inputCheck": {
+    id: string;
+    checked: boolean;
+    type: InputType;
+    name: string;
+    value: string;
+    validity: ValidityState;
+  };
+        "inputFocus": {id: string};
+        "inputBlur": {id: string};
     }
     interface HTMLZInputElement extends Components.ZInput, HTMLStencilElement {
         addEventListener<K extends keyof HTMLZInputElementEventMap>(type: K, listener: (this: HTMLZInputElement, ev: ZInputCustomEvent<HTMLZInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4331,27 +4338,34 @@ declare namespace LocalJSX {
         /**
           * Emitted on input blur
          */
-        "onInputBlur"?: (event: ZInputCustomEvent<any>) => void;
+        "onInputBlur"?: (event: ZInputCustomEvent<{id: string}>) => void;
         /**
           * Emitted on input value change, returns value, validity
          */
-        "onInputChange"?: (event: ZInputCustomEvent<any>) => void;
+        "onInputChange"?: (event: ZInputCustomEvent<{value: string; validity: ValidityState}>) => void;
         /**
-          * Emitted on checkbox check/uncheck, returns id, checked, type, name, value, validity
+          * Emitted on checkbox check/uncheck
          */
-        "onInputCheck"?: (event: ZInputCustomEvent<any>) => void;
+        "onInputCheck"?: (event: ZInputCustomEvent<{
+    id: string;
+    checked: boolean;
+    type: InputType;
+    name: string;
+    value: string;
+    validity: ValidityState;
+  }>) => void;
         /**
           * Emitted on input focus
          */
-        "onInputFocus"?: (event: ZInputCustomEvent<any>) => void;
+        "onInputFocus"?: (event: ZInputCustomEvent<{id: string}>) => void;
         /**
           * Emitted when user starts typing
          */
-        "onStartTyping"?: (event: ZInputCustomEvent<any>) => void;
+        "onStartTyping"?: (event: ZInputCustomEvent<void>) => void;
         /**
-          * Emitted when user stops typing, returns value, validity
+          * Emitted when user stops typing
          */
-        "onStopTyping"?: (event: ZInputCustomEvent<any>) => void;
+        "onStopTyping"?: (event: ZInputCustomEvent<{value: string; validity: ValidityState}>) => void;
         /**
           * pattern value (optional): available for tel, text, search, url, email, password
          */

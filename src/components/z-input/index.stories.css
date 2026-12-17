@@ -1,0 +1,22 @@
+.z-input-matrix {
+  border-spacing: var(--space-unit-2);
+  text-align: left;
+}
+
+.z-input-matrix td {
+  min-width: 220px;
+  vertical-align: bottom;
+}
+
+.z-input-matrix z-input {
+  width: 100%;
+}
+
+.z-input-matrix.selection-controls td {
+  min-width: 120px;
+}
+
+.z-input-interactions {
+  display: grid;
+  gap: var(--space-unit-2);
+}

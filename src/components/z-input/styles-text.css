@@ -39,6 +39,7 @@
   top: 50%;
   right: var(--space-unit);
   display: flex;
+  align-items: center;
   margin-left: var(--space-unit);
   gap: var(--space-unit);
   pointer-events: none;

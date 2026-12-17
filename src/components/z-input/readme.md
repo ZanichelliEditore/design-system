@@ -2,129 +2,6 @@
 
 <!-- readme-group="input" -->
 
-```html
-<!-- type text -->
-<z-input
-  label="default"
-  placeholder="Cerca Autore"
-></z-input>
-<z-input
-  label="disabled"
-  placeholder="placeholder"
-  disabled
-  value="i'm disabled"
-></z-input>
-<z-input
-  label="readonly"
-  placeholder="placeholder"
-  readonly
-  value="i'm read-only"
-></z-input>
-<z-input
-  label="success"
-  placeholder="placeholder"
-  status="success"
-  message="message message"
-  value=""
-></z-input>
-<z-input
-  label="error"
-  placeholder="placeholder"
-  status="error"
-  message="message message"
-  value="testo"
-></z-input>
-<z-input
-  label="warning"
-  placeholder="placeholder"
-  status="warning"
-  message="message message message message message message message message message message message message message message message message message message"
-></z-input>
-<z-input
-  label="message"
-  placeholder="placeholder"
-  message="helper message"
-></z-input>
-
-<!-- type textarea -->
-<z-input type="textarea"></z-input>
-<z-input
-  type="textarea"
-  label="default"
-  placeholder="Cerca Autore"
-></z-input>
-<z-input
-  type="textarea"
-  label="disabled"
-  placeholder="placeholder"
-  disabled
-  value="i'm disabled"
-></z-input>
-<z-input
-  type="textarea"
-  label="readonly"
-  placeholder="placeholder"
-  readonly
-  value="i'm read-only"
-></z-input>
-<z-input
-  type="textarea"
-  label="success"
-  placeholder="placeholder"
-  status="success"
-  message="message message"
-  value=""
-></z-input>
-<z-input
-  type="textarea"
-  label="error"
-  placeholder="placeholder"
-  status="error"
-  message="message message"
-  value="testo"
-></z-input>
-<z-input
-  type="textarea"
-  label="warning"
-  placeholder="placeholder"
-  status="warning"
-  message="message message"
-></z-input>
-<z-input
-  type="textarea"
-  label="message"
-  placeholder="placeholder"
-  message="helper message"
-></z-input>
-
-<!-- type checkbox -->
-<z-input
-  type="checkbox"
-  htmlid="check1"
-></z-input>
-<z-input
-  type="checkbox"
-  htmlid="check2"
-  label="this is a checkbox"
-  checked="true"
-></z-input>
-<z-input
-  type="checkbox"
-  htmlid="check4"
-  value="value"
-  disabled="true"
-  label="disabled"
-  labelafter="false"
-></z-input>
-<z-input
-  type="checkbox"
-  htmlid="check5"
-  value="value"
-  readonly="true"
-  label="read-only"
-></z-input>
-```
-
 <!-- Auto Generated Below -->
 
 
@@ -169,14 +46,14 @@
 
 ## Events
 
-| Event         | Description                                                                         | Type               |
-| ------------- | ----------------------------------------------------------------------------------- | ------------------ |
-| `inputBlur`   | Emitted on input blur                                                               | `CustomEvent<any>` |
-| `inputChange` | Emitted on input value change, returns value, validity                              | `CustomEvent<any>` |
-| `inputCheck`  | Emitted on checkbox check/uncheck, returns id, checked, type, name, value, validity | `CustomEvent<any>` |
-| `inputFocus`  | Emitted on input focus                                                              | `CustomEvent<any>` |
-| `startTyping` | Emitted when user starts typing                                                     | `CustomEvent<any>` |
-| `stopTyping`  | Emitted when user stops typing, returns value, validity                             | `CustomEvent<any>` |
+| Event         | Description                                            | Type                                                                                                                    |
+| ------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `inputBlur`   | Emitted on input blur                                  | `CustomEvent<{ id: string; }>`                                                                                          |
+| `inputChange` | Emitted on input value change, returns value, validity | `CustomEvent<{ value: string; validity: ValidityState; }>`                                                              |
+| `inputCheck`  | Emitted on checkbox check/uncheck                      | `CustomEvent<{ id: string; checked: boolean; type: InputType; name: string; value: string; validity: ValidityState; }>` |
+| `inputFocus`  | Emitted on input focus                                 | `CustomEvent<{ id: string; }>`                                                                                          |
+| `startTyping` | Emitted when user starts typing                        | `CustomEvent<void>`                                                                                                     |
+| `stopTyping`  | Emitted when user stops typing                         | `CustomEvent<{ value: string; validity: ValidityState; }>`                                                              |
 
 
 ## Methods
