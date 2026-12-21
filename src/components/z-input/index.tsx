@@ -220,7 +220,7 @@ export class ZInput implements ComponentInterface {
 
   /** Emitted on input value change, returns value, validity */
   @Event()
-  inputChange: EventEmitter;
+  inputChange: EventEmitter<{value: string; validity: ValidityState}>;
 
   private emitInputChange(value: string): void {
     if (!this.isTyping) {
@@ -244,16 +244,16 @@ export class ZInput implements ComponentInterface {
 
   /** Emitted when user starts typing */
   @Event()
-  startTyping: EventEmitter;
+  startTyping: EventEmitter<void>;
 
   private emitStartTyping(): void {
     this.isTyping = true;
     this.startTyping.emit();
   }
 
-  /** Emitted when user stops typing, returns value, validity */
+  /** Emitted when user stops typing */
   @Event()
-  stopTyping: EventEmitter;
+  stopTyping: EventEmitter<{value: string; validity: ValidityState}>;
 
   private emitStopTyping(value: string, validity: ValidityState): void {
     this.isTyping = false;
@@ -263,9 +263,16 @@ export class ZInput implements ComponentInterface {
     });
   }
 
-  /** Emitted on checkbox check/uncheck, returns id, checked, type, name, value, validity */
+  /** Emitted on checkbox check/uncheck */
   @Event()
-  inputCheck: EventEmitter;
+  inputCheck: EventEmitter<{
+    id: string;
+    checked: boolean;
+    type: InputType;
+    name: string;
+    value: string;
+    validity: ValidityState;
+  }>;
 
   private emitInputCheck(checked: boolean): void {
     this.inputCheck.emit({
@@ -280,7 +287,7 @@ export class ZInput implements ComponentInterface {
 
   /** Emitted on input focus */
   @Event()
-  inputFocus: EventEmitter;
+  inputFocus: EventEmitter<{id: string}>;
 
   private emitInputFocus(): void {
     this.focused = true;
@@ -289,7 +296,7 @@ export class ZInput implements ComponentInterface {
 
   /** Emitted on input blur */
   @Event()
-  inputBlur: EventEmitter;
+  inputBlur: EventEmitter<{id: string}>;
 
   private emitInputBlur(): void {
     this.focused = false;
