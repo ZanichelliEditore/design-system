@@ -12,22 +12,22 @@ it("Tests z-combobox search", async () => {
   const page = await newE2EPage();
   await page.setContent(`
     <z-combobox
-      checkalltext="Select all"
+      check-all-text="Select all"
       closesearchtext="Close"
-      hascheckall="true"
-      hassearch="true"
-      inputid="combo_1"
-      isfixed="true"
-      isopen="true"
+      has-check-all="true"
+      has-search="true"
+      input-id="combo_1"
+      is-fixed="true"
+      is-open="true"
       items='${JSON.stringify(items)}'
       label="Combobox Label"
-      maxcheckableitems="4"
-      hasgroupitems="false"
-      noresultslabel="No items"
-      searchlabel="Search Label"
-      searchplaceholder="Search Placeholder"
-      searchtitle="Search Title"
-      uncheckalltext="Uncheck all"
+      max-checkable-items="4"
+      has-group-items="false"
+      no-results-label="No items"
+      search-label="Search Label"
+      search-placeholder="Search Placeholder"
+      search-title="Search Title"
+      uncheck-all-text="Uncheck all"
     />
   `);
 
@@ -62,21 +62,21 @@ it("Tests z-combobox keyboard navigation", async () => {
   const page = await newE2EPage();
   await page.setContent(`
     <z-combobox
-      checkalltext="Select all"
+      check-all-text="Select all"
       closesearchtext="Close"
-      hassearch="true"
-      inputid="combo_1"
-      isfixed="true"
-      isopen="true"
+      has-search="true"
+      input-id="combo_1"
+      is-fixed="true"
+      is-open="true"
       items='${JSON.stringify(items)}'
       label="Combobox Label"
-      maxcheckableitems="4"
-      hasgroupitems="false"
-      noresultslabel="No items"
-      searchlabel="Search Label"
-      searchplaceholder="Search Placeholder"
-      searchtitle="Search Title"
-      uncheckalltext="Uncheck all"
+      max-checkable-items="4"
+      has-group-items="false"
+      no-results-label="No items"
+      search-label="Search Label"
+      search-placeholder="Search Placeholder"
+      search-title="Search Title"
+      uncheck-all-text="Uncheck all"
     />
   `);
 

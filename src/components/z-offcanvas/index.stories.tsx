@@ -216,10 +216,10 @@ export const WithNestedComponents = {
           ></z-select>
           <z-combobox
             html-aria-label="Filtra i risultati in base alle materie del catalogo"
-            inputid="search-categories-2"
+            inputId="search-categories-2"
             label="Materia"
-            searchlabel="Materia"
-            searchplaceholder="Cerca"
+            searchLabel="Materia"
+            searchPlaceholder="Cerca"
             items={[
               {
                 id: "12",
@@ -238,10 +238,10 @@ export const WithNestedComponents = {
           ></z-combobox>
           <z-combobox
             html-aria-label="Filtra i risultati in base all’ambito"
-            inputid="search-categories-3"
+            inputId="search-categories-3"
             label="Ambito"
-            searchlabel="Ambito"
-            searchplaceholder="Cerca"
+            searchLabel="Ambito"
+            searchPlaceholder="Cerca"
             items={[
               {id: "13", name: "Opzione 1", checked: false},
               {id: "23", name: "Opzione 2", checked: false},

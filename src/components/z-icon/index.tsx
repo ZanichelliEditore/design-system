@@ -28,7 +28,7 @@ export class ZIcon implements ComponentInterface {
 
   /** HTML `id` attribute (optional) */
   @Prop()
-  iconid?: string;
+  iconId?: string;
 
   /** Name of the CSS color token to use for the icon fill color (e.g. `blue500`). */
   @Prop()
@@ -98,7 +98,7 @@ export class ZIcon implements ComponentInterface {
   private renderBaseIcon(): SVGElement {
     return (
       <svg
-        id={this.iconid || undefined}
+        id={this.iconId || undefined}
         fill={this.fill ? `var(--${this.fill})` : undefined}
         viewBox="0 0 1000 1000"
         width={this.width}

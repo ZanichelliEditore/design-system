@@ -7,10 +7,10 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - closed", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox items='[]' inputid="combobox"></z-combobox>`,
+      html: `<z-combobox items='[]' input-id="combobox"></z-combobox>`,
     });
     expect(page.root).toEqualHtml(`
-        <z-combobox items='[]' inputid="combobox">
+        <z-combobox items='[]' input-id="combobox">
           <mock:shadow-root>
             <div data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="false" aria-activedescendant="" class="header" role="combobox" tabindex="0">
@@ -33,10 +33,10 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - without items prop", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox"></z-combobox>`,
+      html: `<z-combobox input-id="combobox"></z-combobox>`,
     });
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox">
+        <z-combobox input-id="combobox">
           <mock:shadow-root>
             <div data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="false" aria-activedescendant="" class="header" role="combobox" tabindex="0">
@@ -59,10 +59,10 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - disabled", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox items='[]' inputid="combobox" disabled='true'></z-combobox>`,
+      html: `<z-combobox items='[]' input-id="combobox" disabled='true'></z-combobox>`,
     });
     expect(page.root).toEqualHtml(`
-        <z-combobox disabled='' items='[]' inputid="combobox">
+        <z-combobox disabled='' items='[]' input-id="combobox">
           <mock:shadow-root>
             <div class="disabled" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="false" aria-activedescendant="" class="header" role="combobox" tabindex="0">
@@ -78,10 +78,10 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - closed with attributes", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox items='[]' inputid="combobox" label="label" isfixed></z-combobox>`,
+      html: `<z-combobox items='[]' input-id="combobox" label="label" is-fixed></z-combobox>`,
     });
     expect(page.root).toEqualHtml(`
-        <z-combobox items='[]' inputid="combobox" label="label" isfixed>
+        <z-combobox items='[]' input-id="combobox" label="label" is-fixed>
           <mock:shadow-root>
             <div class="fixed" id="combobox" data-action="combo-combobox">
               <div aria-controls="combobox_list" aria-expanded="false" aria-activedescendant="" class="header" role="combobox" tabindex="0">
@@ -107,10 +107,10 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - closed with attributes and selected item", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' inputid="combobox" label="label"></z-combobox>`,
+      html: `<z-combobox items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' input-id="combobox" label="label"></z-combobox>`,
     });
     expect(page.root).toEqualHtml(`
-        <z-combobox items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' inputid="combobox" label="label">
+        <z-combobox items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' input-id="combobox" label="label">
           <mock:shadow-root>
             <div data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="false" aria-activedescendant="" aria-label="label: 1 elemento selezionato" class="header" role="combobox" tabindex="0">
@@ -153,12 +153,12 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open without items", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox items='[]' inputid="combobox" noresultslabel='non ci sono risultati'></z-combobox>`,
+      html: `<z-combobox items='[]' input-id="combobox" no-results-label='non ci sono risultati'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox items='[]' inputid="combobox" noresultslabel='non ci sono risultati'>
+        <z-combobox items='[]' input-id="combobox" no-results-label='non ci sono risultati'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" class="header" role="combobox" tabindex="0">
@@ -181,12 +181,12 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with items", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 1 elemento selezionato" class="header" role="combobox" tabindex="0">
@@ -226,12 +226,12 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with search input", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="open-combo-data" aria-expanded="true" aria-label="combo: 1 elemento selezionato" class="header" role="button" tabindex="0">
@@ -272,13 +272,13 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with search input and results", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     page.rootInstance.searchValue = "primo";
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="open-combo-data" aria-expanded="true" aria-label="combo: 1 elemento selezionato" class="header" role="button" tabindex="0">
@@ -311,13 +311,13 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with search input, with empty result", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' noresultslabel='non ci sono risultati'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' no-results-label='non ci sono risultati'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     page.rootInstance.searchValue = "prova";
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" hassearch=true searchlabel="cerca" searchplaceholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' noresultslabel='non ci sono risultati'>
+        <z-combobox input-id="combobox" label="combo" has-search=true search-label="cerca" search-placeholder="placeholder" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]' no-results-label='non ci sono risultati'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="open-combo-data" aria-expanded="true" aria-label="combo: 1 elemento selezionato" class="header" role="button" tabindex="0">
@@ -341,12 +341,12 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with check all", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 1 elemento selezionato" class="header" role="combobox" tabindex="0">
@@ -392,12 +392,12 @@ describe("Suite test ZCombobox", () => {
   it("Test render ZCombobox - open with uncheck all", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 2 elementi selezionati" class="header" role="combobox" tabindex="0">
@@ -440,15 +440,15 @@ describe("Suite test ZCombobox", () => {
       `);
   });
 
-  it("Test render ZCombobox - open with maxcheckableitems", async () => {
+  it("Test render ZCombobox - open with maxCheckableItems", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" maxcheckableitems="1" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" max-checkable-items="1" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" maxcheckableitems="1" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
+        <z-combobox input-id="combobox" label="combo" max-checkable-items="1" items='[{"id":"item_1","name":"primo elemento","checked":false},{"id":"item_2","name":"secondo elemento","checked":true}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 1 elemento selezionato" class="header" role="combobox" tabindex="0">
@@ -485,15 +485,15 @@ describe("Suite test ZCombobox", () => {
       `);
   });
 
-  it("Test render ZCombobox - open with maxcheckableitems and check all", async () => {
+  it("Test render ZCombobox - open with maxCheckableItems and check all", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" maxcheckableitems="3" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" max-checkable-items="3" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" maxcheckableitems="3" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'>
+        <z-combobox input-id="combobox" label="combo" max-checkable-items="3" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 1 elemento selezionato" class="header" role="combobox" tabindex="0">
@@ -536,15 +536,15 @@ describe("Suite test ZCombobox", () => {
       `);
   });
 
-  it("Test render ZCombobox - open with maxcheckableitems and disabled check all", async () => {
+  it("Test render ZCombobox - open with maxCheckableItems and disabled check all", async () => {
     const page = await newSpecPage({
       components: [ZCombobox],
-      html: `<z-combobox inputid="combobox" label="combo" maxcheckableitems="1" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'></z-combobox>`,
+      html: `<z-combobox input-id="combobox" label="combo" max-checkable-items="1" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'></z-combobox>`,
     });
-    page.rootInstance.isopen = true;
+    page.rootInstance.isOpen = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
-        <z-combobox inputid="combobox" label="combo" maxcheckableitems="1" hascheckall="true" checkalltext="CHECK" uncheckalltext="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'>
+        <z-combobox input-id="combobox" label="combo" max-checkable-items="1" has-check-all="true" check-all-text="CHECK" uncheck-all-text="UNCHECK" items='[{"id":"item_1","name":"primo elemento","checked":true},{"id":"item_2","name":"secondo elemento","checked":false}]'>
           <mock:shadow-root>
             <div class="open" data-action="combo-combobox" id="combobox">
               <div aria-controls="combobox_list" aria-expanded="true" aria-activedescendant="" aria-label="combo: 1 elemento selezionato" class="header" role="combobox" tabindex="0">

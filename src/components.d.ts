@@ -537,7 +537,7 @@ export namespace Components {
           * check all label (optional)
           * @default "Seleziona tutti"
          */
-        "checkalltext"?: string;
+        "checkAllText"?: string;
         /**
           * the combobox is disabled
           * @default false
@@ -547,16 +547,16 @@ export namespace Components {
           * show "check all" checkbox (optional)
           * @default false
          */
-        "hascheckall"?: boolean;
+        "hasCheckAll"?: boolean;
         /**
           * group items by category
          */
-        "hasgroupitems"?: boolean;
+        "hasGroupItems"?: boolean;
         /**
           * show search input flag (optional)
           * @default false
          */
-        "hassearch"?: boolean;
+        "hasSearch"?: boolean;
         /**
           * the combobox aria-label
          */
@@ -565,17 +565,17 @@ export namespace Components {
           * input unique id
           * @default `combo-${randomId()}`
          */
-        "inputid": string;
+        "inputId": string;
         /**
           * fixed style flag
           * @default false
          */
-        "isfixed": boolean;
+        "isFixed": boolean;
         /**
           * toggle combo list opening flag
           * @default false
          */
-        "isopen": boolean;
+        "isOpen": boolean;
         /**
           * list items array
          */
@@ -588,24 +588,24 @@ export namespace Components {
           * max number of checkable items (0 = unlimited)
           * @default 0
          */
-        "maxcheckableitems": number;
+        "maxCheckableItems": number;
         /**
           * no result text message
           * @default "Nessun risultato"
          */
-        "noresultslabel"?: string;
+        "noResultsLabel"?: string;
         /**
           * search input label text (optional)
          */
-        "searchlabel"?: string;
+        "searchLabel"?: string;
         /**
           * search input placeholder text (optional)
          */
-        "searchplaceholder"?: string;
+        "searchPlaceholder"?: string;
         /**
           * search input title text (optional)
          */
-        "searchtitle"?: string;
+        "searchTitle"?: string;
         /**
           * Available sizes: `big`, `small` and `x-small`. Defaults to `big`.
           * @default ControlSize.BIG
@@ -615,7 +615,7 @@ export namespace Components {
           * uncheck all label (optional)
           * @default "Deseleziona tutti"
          */
-        "uncheckalltext"?: string;
+        "uncheckAllText"?: string;
     }
     /**
      * Cover hero component.
@@ -806,7 +806,7 @@ export namespace Components {
         /**
           * HTML `id` attribute (optional)
          */
-        "iconid"?: string;
+        "iconId"?: string;
         /**
           * Color to use to fill the icon's color indicator, if it has one. Can be any valid value for the `fill` svg attribute. If the icon passed through the `name` prop doesn't have a color indicator, this prop has no effect.
          */
@@ -3872,7 +3872,7 @@ declare namespace LocalJSX {
           * check all label (optional)
           * @default "Seleziona tutti"
          */
-        "checkalltext"?: string;
+        "checkAllText"?: string;
         /**
           * the combobox is disabled
           * @default false
@@ -3882,16 +3882,16 @@ declare namespace LocalJSX {
           * show "check all" checkbox (optional)
           * @default false
          */
-        "hascheckall"?: boolean;
+        "hasCheckAll"?: boolean;
         /**
           * group items by category
          */
-        "hasgroupitems"?: boolean;
+        "hasGroupItems"?: boolean;
         /**
           * show search input flag (optional)
           * @default false
          */
-        "hassearch"?: boolean;
+        "hasSearch"?: boolean;
         /**
           * the combobox aria-label
          */
@@ -3900,17 +3900,17 @@ declare namespace LocalJSX {
           * input unique id
           * @default `combo-${randomId()}`
          */
-        "inputid"?: string;
+        "inputId"?: string;
         /**
           * fixed style flag
           * @default false
          */
-        "isfixed"?: boolean;
+        "isFixed"?: boolean;
         /**
           * toggle combo list opening flag
           * @default false
          */
-        "isopen"?: boolean;
+        "isOpen"?: boolean;
         /**
           * list items array
          */
@@ -3923,12 +3923,12 @@ declare namespace LocalJSX {
           * max number of checkable items (0 = unlimited)
           * @default 0
          */
-        "maxcheckableitems"?: number;
+        "maxCheckableItems"?: number;
         /**
           * no result text message
           * @default "Nessun risultato"
          */
-        "noresultslabel"?: string;
+        "noResultsLabel"?: string;
         /**
           * Emitted when value is checked/unchecked. Returns id, items.
          */
@@ -3936,15 +3936,15 @@ declare namespace LocalJSX {
         /**
           * search input label text (optional)
          */
-        "searchlabel"?: string;
+        "searchLabel"?: string;
         /**
           * search input placeholder text (optional)
          */
-        "searchplaceholder"?: string;
+        "searchPlaceholder"?: string;
         /**
           * search input title text (optional)
          */
-        "searchtitle"?: string;
+        "searchTitle"?: string;
         /**
           * Available sizes: `big`, `small` and `x-small`. Defaults to `big`.
           * @default ControlSize.BIG
@@ -3954,7 +3954,7 @@ declare namespace LocalJSX {
           * uncheck all label (optional)
           * @default "Deseleziona tutti"
          */
-        "uncheckalltext"?: string;
+        "uncheckAllText"?: string;
     }
     /**
      * Cover hero component.
@@ -4157,7 +4157,7 @@ declare namespace LocalJSX {
         /**
           * HTML `id` attribute (optional)
          */
-        "iconid"?: string;
+        "iconId"?: string;
         /**
           * Color to use to fill the icon's color indicator, if it has one. Can be any valid value for the `fill` svg attribute. If the icon passed through the `name` prop doesn't have a color indicator, this prop has no effect.
          */
@@ -5751,22 +5751,22 @@ declare namespace LocalJSX {
         "disableTransparent": boolean;
     }
     interface ZComboboxAttributes {
-        "inputid": string;
+        "inputId": string;
         "items": ComboItem[] | string;
         "label": string;
         "disabled": boolean;
-        "hassearch": boolean;
-        "searchlabel": string;
-        "searchplaceholder": string;
-        "searchtitle": string;
-        "noresultslabel": string;
-        "isopen": boolean;
-        "isfixed": boolean;
-        "hascheckall": boolean;
-        "checkalltext": string;
-        "uncheckalltext": string;
-        "maxcheckableitems": number;
-        "hasgroupitems": boolean;
+        "hasSearch": boolean;
+        "searchLabel": string;
+        "searchPlaceholder": string;
+        "searchTitle": string;
+        "noResultsLabel": string;
+        "isOpen": boolean;
+        "isFixed": boolean;
+        "hasCheckAll": boolean;
+        "checkAllText": string;
+        "uncheckAllText": string;
+        "maxCheckableItems": number;
+        "hasGroupItems": boolean;
         "size": ControlSize;
         "htmlAriaLabel": string;
     }
@@ -5818,7 +5818,7 @@ declare namespace LocalJSX {
         "name": string;
         "height": string;
         "width": string;
-        "iconid": string;
+        "iconId": string;
         "fill": string;
         "indicatorColor": string;
     }

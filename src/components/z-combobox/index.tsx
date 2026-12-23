@@ -13,7 +13,7 @@ export class ZCombobox implements ComponentInterface {
 
   /** input unique id */
   @Prop()
-  inputid = `combo-${randomId()}`;
+  inputId = `combo-${randomId()}`;
 
   /** list items array */
   @Prop()
@@ -29,51 +29,51 @@ export class ZCombobox implements ComponentInterface {
 
   /** show search input flag (optional) */
   @Prop()
-  hassearch?: boolean = false;
+  hasSearch?: boolean = false;
 
   /** search input label text (optional) */
   @Prop()
-  searchlabel?: string;
+  searchLabel?: string;
 
   /** search input placeholder text (optional) */
   @Prop()
-  searchplaceholder?: string;
+  searchPlaceholder?: string;
 
   /** search input title text (optional) */
   @Prop()
-  searchtitle?: string;
+  searchTitle?: string;
 
   /** no result text message */
   @Prop()
-  noresultslabel?: string = "Nessun risultato";
+  noResultsLabel?: string = "Nessun risultato";
 
   /** toggle combo list opening flag */
   @Prop({mutable: true})
-  isopen = false;
+  isOpen = false;
 
   /** fixed style flag */
   @Prop()
-  isfixed = false;
+  isFixed = false;
 
   /** show "check all" checkbox (optional) */
   @Prop()
-  hascheckall?: boolean = false;
+  hasCheckAll?: boolean = false;
 
   /** check all label (optional) */
   @Prop()
-  checkalltext?: string = "Seleziona tutti";
+  checkAllText?: string = "Seleziona tutti";
 
   /** uncheck all label (optional) */
   @Prop()
-  uncheckalltext?: string = "Deseleziona tutti";
+  uncheckAllText?: string = "Deseleziona tutti";
 
   /** max number of checkable items (0 = unlimited) */
   @Prop()
-  maxcheckableitems = 0;
+  maxCheckableItems = 0;
 
   /** group items by category */
   @Prop()
-  hasgroupitems?: boolean;
+  hasGroupItems?: boolean;
 
   /** Available sizes: `big`, `small` and `x-small`. Defaults to `big`. */
   @Prop()
@@ -117,7 +117,7 @@ export class ZCombobox implements ComponentInterface {
   comboboxChange: EventEmitter;
 
   private emitComboboxChange(): void {
-    this.comboboxChange.emit({id: this.inputid, items: this.itemsList});
+    this.comboboxChange.emit({id: this.inputId, items: this.itemsList});
   }
 
   constructor() {
@@ -145,11 +145,11 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private getOptionId(item: ComboItem): string {
-    return `${this.inputid}-option-${item.id ? encodeString(`${item.id}`) : encodeString(`${item.name}`)}`;
+    return `${this.inputId}-option-${item.id ? encodeString(`${item.id}`) : encodeString(`${item.name}`)}`;
   }
 
   private getCheckAllOptionId(): string {
-    return `${this.inputid}-check-all`;
+    return `${this.inputId}-check-all`;
   }
 
   private allOptionsSelected(): boolean {
@@ -157,7 +157,7 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private hasReachedMaxSelections(): boolean {
-    return !!(this.maxcheckableitems && this.selectedCounter >= this.maxcheckableitems);
+    return !!(this.maxCheckableItems && this.selectedCounter >= this.maxCheckableItems);
   }
 
   private handleHeaderKeyDown(e: KeyboardEvent): void {
@@ -165,7 +165,7 @@ export class ZCombobox implements ComponentInterface {
       this.toggleComboBox();
     }
 
-    if (!this.isopen || this.hassearch) {
+    if (!this.isOpen || this.hasSearch) {
       return;
     }
 
@@ -239,7 +239,7 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private handleArrowsNavigation(e: KeyboardEvent): void {
-    if (![KeyboardCode.ARROW_DOWN, KeyboardCode.ARROW_UP].includes(e.code as KeyboardCode) || !this.isopen) {
+    if (![KeyboardCode.ARROW_DOWN, KeyboardCode.ARROW_UP].includes(e.code as KeyboardCode) || !this.isOpen) {
       return;
     }
 
@@ -314,7 +314,7 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private toggleComboBox(): void {
-    this.isopen = !this.isopen;
+    this.isOpen = !this.isOpen;
   }
 
   private getHeaderAriaLabel(): string | undefined {
@@ -329,9 +329,9 @@ export class ZCombobox implements ComponentInterface {
 
   private getComboboxA11yAttributes(isZInput: boolean): Record<string, string> {
     const role = "combobox";
-    const ariaExpanded = this.isopen ? "true" : "false";
-    const ariaActivedescendant = this.isopen ? this.focusedItemId : "";
-    const ariaControls = `${this.inputid}_list`;
+    const ariaExpanded = this.isOpen ? "true" : "false";
+    const ariaActivedescendant = this.isOpen ? this.focusedItemId : "";
+    const ariaControls = `${this.inputId}_list`;
 
     if (isZInput) {
       return {
@@ -352,7 +352,7 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private renderHeader(): HTMLDivElement {
-    const comboboxA11yAttributes = !this.hassearch ? this.getComboboxA11yAttributes(false) : {};
+    const comboboxA11yAttributes = !this.hasSearch ? this.getComboboxA11yAttributes(false) : {};
 
     return (
       <div
@@ -362,7 +362,7 @@ export class ZCombobox implements ComponentInterface {
         role="button"
         tabindex={0}
         aria-controls="open-combo-data"
-        aria-expanded={this.isopen ? "true" : "false"}
+        aria-expanded={this.isOpen ? "true" : "false"}
         aria-label={this.getHeaderAriaLabel()}
         {...comboboxA11yAttributes}
       >
@@ -371,7 +371,7 @@ export class ZCombobox implements ComponentInterface {
           <span>{this.selectedCounter > 0 && ` (${this.selectedCounter})`}</span>
         </span>
         <z-icon
-          name={this.isopen ? "caret-up" : "caret-down"}
+          name={this.isOpen ? "caret-up" : "caret-down"}
           class={this.size}
         />
       </div>
@@ -384,13 +384,13 @@ export class ZCombobox implements ComponentInterface {
         id="open-combo-data"
         class="open-combo-data"
       >
-        {this.hassearch && this.renderSearchInput()}
+        {this.hasSearch && this.renderSearchInput()}
         <div
           role="listbox"
           aria-label={this.label}
           aria-multiselectable="true"
-          id={`${this.inputid}_list`}
-          aria-owns={`${this.hascheckall ? `${this.getCheckAllOptionId()} ` : ``}${this.itemsList.map((item) => this.getOptionId(item)).join(" ")}`}
+          id={`${this.inputId}_list`}
+          aria-owns={`${this.hasCheckAll ? `${this.getCheckAllOptionId()} ` : ``}${this.itemsList.map((item) => this.getOptionId(item)).join(" ")}`}
         >
           {this.renderItems()}
         </div>
@@ -458,7 +458,7 @@ export class ZCombobox implements ComponentInterface {
       return this.renderNoSearchResults();
     }
 
-    if (this.hasgroupitems) {
+    if (this.hasGroupItems) {
       return this.renderGroups(items);
     }
 
@@ -489,12 +489,12 @@ export class ZCombobox implements ComponentInterface {
           <z-list-group
             size={this.getControlToListSize()}
             divider-type={ListDividerType.ELEMENT}
-            aria-labelledby={`${this.inputid}_list_group_${index}`}
+            aria-labelledby={`${this.inputId}_list_group_${index}`}
           >
             <span
               class="body-3-sb z-list-group-title"
               slot="header-title"
-              id={`${this.inputid}_list_group_${index}`}
+              id={`${this.inputId}_list_group_${index}`}
               aria-hidden="true"
             >
               {key}
@@ -516,7 +516,7 @@ export class ZCombobox implements ComponentInterface {
   private renderNoSearchResults(): HTMLUListElement {
     return (
       <div class="no-results">
-        <span>{this.noresultslabel}</span>
+        <span>{this.noResultsLabel}</span>
       </div>
     );
   }
@@ -524,10 +524,10 @@ export class ZCombobox implements ComponentInterface {
   private renderSearchInput(): ZInput {
     return (
       <z-input
-        htmlid={`${this.inputid}_search`}
-        label={this.searchlabel}
-        placeholder={this.searchplaceholder}
-        htmltitle={this.searchtitle}
+        htmlid={`${this.inputId}_search`}
+        label={this.searchLabel}
+        placeholder={this.searchPlaceholder}
+        htmltitle={this.searchTitle}
         type={this.inputType}
         value={this.searchValue}
         message={false}
@@ -544,7 +544,7 @@ export class ZCombobox implements ComponentInterface {
   }
 
   private renderCheckAll(): HTMLDivElement {
-    if (!this.hascheckall || this.searchValue) {
+    if (!this.hasCheckAll || this.searchValue) {
       return;
     }
 
@@ -553,7 +553,7 @@ export class ZCombobox implements ComponentInterface {
     const isPartiallySelected = this.selectedCounter > 0 && !allChecked;
     const isDisabled =
       !allChecked &&
-      (this.hasReachedMaxSelections() || (this.maxcheckableitems && this.maxcheckableitems < this.itemsList.length));
+      (this.hasReachedMaxSelections() || (this.maxCheckableItems && this.maxCheckableItems < this.itemsList.length));
 
     return (
       <z-list-element
@@ -579,7 +579,7 @@ export class ZCombobox implements ComponentInterface {
             role={isDisabled ? "presentation" : "option"}
             aria-selected={allChecked ? "true" : "false"}
           >
-            {allChecked ? this.uncheckalltext : this.checkalltext}
+            {allChecked ? this.uncheckAllText : this.checkAllText}
           </span>
         </span>
       </z-list-element>
@@ -589,9 +589,9 @@ export class ZCombobox implements ComponentInterface {
   render(): HTMLDivElement {
     return (
       <div
-        data-action={`combo-${this.inputid}`}
-        class={{open: this.isopen, fixed: this.isfixed, disabled: this.disabled}}
-        id={this.inputid}
+        data-action={`combo-${this.inputId}`}
+        class={{open: this.isOpen, fixed: this.isFixed, disabled: this.disabled}}
+        id={this.inputId}
       >
         {this.renderHeader()}
         {!this.disabled && this.renderContent()}
