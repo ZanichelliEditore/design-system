@@ -11,11 +11,11 @@ const StoryMeta = {
   title: "ZModal",
   component: "z-modal",
   args: {
-    "modalid": "my-modal",
-    "modaltitle": "My modal title",
-    "modalsubtitle": "My modal subtitle",
+    "modalId": "my-modal",
+    "modalTitle": "My modal title",
+    "modalSubtitle": "My modal subtitle",
     "closeButtonLabel": "chiudi modale",
-    "alertdialog": false,
+    "alertDialog": false,
     "closable": true,
     "scrollInside": true,
     "lockPageScroll": true,
@@ -36,7 +36,7 @@ const closeZModal = () => {
 
 export const ShortText = {
   args: {
-    modalid: "my-modal-short",
+  modalId: "my-modal-short",
   },
   render: (args) => (
     <Fragment>
@@ -57,7 +57,7 @@ export const ShortText = {
 
 export const LongText = {
   args: {
-    modalid: "my-modal-long",
+    modalId: "my-modal-long",
   },
   render: (args) => (
     <Fragment>

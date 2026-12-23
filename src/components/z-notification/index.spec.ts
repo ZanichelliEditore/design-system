@@ -7,15 +7,15 @@ describe("Suite test ZNotification", () => {
     const page = await newSpecPage({
       components: [ZNotification],
       html: `<z-notification
-        contenticonname="gear"
-        actiontext="Annulla"
+        content-icon-name="gear"
+        action-text="Annulla"
         type="success"
-        showclose="true"
+        show-close="true"
       >Testo della notifica</z-notification>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-notification actiontext="Annulla" borderposition="bottom" contenticonname="gear" showclose="true" type="success">
+      <z-notification action-text="Annulla" border-position="bottom" content-icon-name="gear" show-close="true" type="success">
         <mock:shadow-root>
           <div class="main-container">
             <z-icon
@@ -49,7 +49,7 @@ describe("Suite test ZNotification", () => {
     });
 
     expect(page.root).toEqualHtml(`
-      <z-notification borderposition="bottom" type="success">
+      <z-notification border-position="bottom" type="success">
         <mock:shadow-root>
           <div class="main-container">
             <div class="content-container">
@@ -66,15 +66,15 @@ describe("Suite test ZNotification", () => {
     const page = await newSpecPage({
       components: [ZNotification],
       html: `<z-notification
-        contenticonname="gear"
-        actiontext="Annulla"
+        content-icon-name="gear"
+        action-text="Annulla"
         type="success"
-        showclose="false"
+        show-close="false"
       >Testo della notifica</z-notification>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-notification actiontext="Annulla" borderposition="bottom" contenticonname="gear" showclose="false" type="success">
+      <z-notification action-text="Annulla" border-position="bottom" content-icon-name="gear" show-close="false" type="success">
         <mock:shadow-root>
           <div class="main-container">
             <z-icon

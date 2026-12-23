@@ -17,13 +17,13 @@
 
 | Property           | Attribute            | Description                                                                           | Type      | Default           |
 | ------------------ | -------------------- | ------------------------------------------------------------------------------------- | --------- | ----------------- |
-| `alertdialog`      | `alertdialog`        | add role "alertdialog" to dialog (optional, default is false)                         | `boolean` | `false`           |
+| `alertDialog`      | `alert-dialog`       | add role "alertDialog" to dialog (optional, default is false)                         | `boolean` | `false`           |
 | `closable`         | `closable`           | if true, the modal is closable (optional, default is true)                            | `boolean` | `true`            |
 | `closeButtonLabel` | `close-button-label` | aria-label for close button (optional)                                                | `string`  | `"chiudi modale"` |
 | `lockPageScroll`   | `lock-page-scroll`   | if true, the page scroll is locked when the modal is open (optional, default is true) | `boolean` | `true`            |
-| `modalid`          | `modalid`            | unique id                                                                             | `string`  | `undefined`       |
-| `modalsubtitle`    | `modalsubtitle`      | subtitle (optional)                                                                   | `string`  | `undefined`       |
-| `modaltitle`       | `modaltitle`         | title text (optional)                                                                 | `string`  | `undefined`       |
+| `modalId`          | `modal-id`           | unique id                                                                             | `string`  | `undefined`       |
+| `modalSubtitle`    | `modal-subtitle`     | subtitle (optional)                                                                   | `string`  | `undefined`       |
+| `modalTitle`       | `modal-title`        | title text (optional)                                                                 | `string`  | `undefined`       |
 | `scrollInside`     | `scroll-inside`      | if true, the modal can scroll inside, if false the viewport can scroll                | `boolean` | `true`            |
 
 
@@ -31,9 +31,9 @@
 
 | Event                  | Description                                    | Type               |
 | ---------------------- | ---------------------------------------------- | ------------------ |
-| `modalBackgroundClick` | emitted on background click, returns modalid   | `CustomEvent<any>` |
-| `modalClose`           | emitted on close button click, returns modalid | `CustomEvent<any>` |
-| `modalHeaderActive`    | emitted on modal header click, returns modalid | `CustomEvent<any>` |
+| `modalBackgroundClick` | emitted on background click, returns modalId   | `CustomEvent<any>` |
+| `modalClose`           | emitted on close button click, returns modalId | `CustomEvent<any>` |
+| `modalHeaderActive`    | emitted on modal header click, returns modalId | `CustomEvent<any>` |
 
 
 ## Methods

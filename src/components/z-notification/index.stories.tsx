@@ -21,7 +21,7 @@ const StoryMeta = {
       },
       options: Object.values(NotificationType),
     },
-    borderposition: {
+    borderPosition: {
       control: {
         type: "inline-radio",
       },
@@ -30,10 +30,10 @@ const StoryMeta = {
   },
   args: {
     "--z-notification--content-max-width": "100%",
-    "contenticonname": "checkmark-circle-filled",
-    "borderposition": "bottom",
-    "actiontext": "Annulla",
-    "showclose": false,
+    "contentIconName": "checkmark-circle-filled",
+    "borderPosition": "bottom",
+    "actionText": "Annulla",
+    "showClose": false,
     "sticky": false,
     "type": NotificationType.SUCCESS,
   },
@@ -156,7 +156,7 @@ export const Inline = {
  */
 export const BorderPosition = {
   args: {
-    borderposition: "top",
+    borderPosition: "top",
   },
   render: (args) => (
     <div class="z-notification-border-position-demo">

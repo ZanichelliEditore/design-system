@@ -28,7 +28,7 @@
 }
 
 :host([sticky]),
-:host([showshadow]) {
+:host([show-shadow]) {
   box-shadow: var(--shadow-3);
 }
 
@@ -65,11 +65,11 @@
   fill: var(--color-default-error);
 }
 
-:host([borderposition="bottom"]) {
+:host([border-position="bottom"]) {
   border-bottom: var(--border-size-medium) solid var(--color-surface03);
 }
 
-:host([borderposition="top"]) {
+:host([border-position="top"]) {
   border-top: var(--border-size-medium) solid var(--color-surface03);
 }
 

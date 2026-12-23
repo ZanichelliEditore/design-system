@@ -13,11 +13,11 @@ import {NotificationType} from "../../beans";
 export class ZNotification implements ComponentInterface {
   /** Name of the icon on the left of the content */
   @Prop()
-  contenticonname?: string;
+  contentIconName?: string;
 
   /** Action button text */
   @Prop()
-  actiontext?: string;
+  actionText?: string;
 
   /** Alert variant type */
   @Prop({reflect: true})
@@ -25,14 +25,14 @@ export class ZNotification implements ComponentInterface {
 
   /** Enable close icon */
   @Prop()
-  showclose?: boolean = false;
+  showClose?: boolean = false;
 
   /**
    * Enable shadow.
    * @deprecated shadow is available only for the `sticky` version of the notification.
    */
   @Prop({reflect: true})
-  showshadow?: boolean = false;
+  showShadow?: boolean = false;
 
   /** Enable sticky notification bar. */
   @Prop({reflect: true})
@@ -40,7 +40,7 @@ export class ZNotification implements ComponentInterface {
 
   /** Border position */
   @Prop({reflect: true})
-  borderposition?: "top" | "bottom" = "bottom";
+  borderPosition?: "top" | "bottom" = "bottom";
 
   /** Call to action clicked */
   @Event()
@@ -69,10 +69,10 @@ export class ZNotification implements ComponentInterface {
     return (
       <Host>
         <div class="main-container">
-          {this.contenticonname && (
+          {this.contentIconName && (
             <z-icon
               class="status-icon"
-              name={this.contenticonname}
+              name={this.contentIconName}
               width={16}
               height={16}
             />
@@ -81,17 +81,17 @@ export class ZNotification implements ComponentInterface {
             <div class="content-text">
               <slot></slot>
             </div>
-            {!!this.actiontext?.trim() && (
+            {!!this.actionText?.trim() && (
               <button
                 class="action-button"
                 type="button"
                 onClick={this.handleActionButtonClick}
               >
-                {this.actiontext}
+                {this.actionText}
               </button>
             )}
           </div>
-          {this.showclose && (
+          {this.showClose && (
             <button
               class="close-button"
               type="button"

@@ -36,10 +36,10 @@ describe("Suite test ZModal", () => {
   it("Test render ZModal with props", async () => {
     const page = await newSpecPage({
       components: [ZModal],
-      html: `<z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale"></z-modal>`,
+      html: `<z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale"></z-modal>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale">
+      <z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale">
         <mock:shadow-root>
         <dialog role="dialog" aria-describedby="modal-content" aria-labelledby="modal-title" open="true">
           <div class="modal-container modal-container-scroll-inside" id="modal">
@@ -68,10 +68,10 @@ describe("Suite test ZModal", () => {
   it("Test render ZModal with prop scrollable set to true", async () => {
     const page = await newSpecPage({
       components: [ZModal],
-      html: `<z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale" scroll-inside="true"></z-modal>`,
+      html: `<z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale" scroll-inside="true"></z-modal>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale" scroll-inside="true">
+      <z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale" scroll-inside="true">
         <mock:shadow-root>
         <dialog role="dialog" aria-describedby="modal-content" aria-labelledby="modal-title" open="true">
           <div class="modal-container modal-container-scroll-inside" id="modal">
@@ -102,10 +102,10 @@ describe("Suite test ZModal", () => {
   it("Test render ZModal with prop scrollable set to false", async () => {
     const page = await newSpecPage({
       components: [ZModal],
-      html: `<z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale" scroll-inside="false"></z-modal>`,
+      html: `<z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale" scroll-inside="false"></z-modal>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-modal modalid="modal" modaltitle="title" modalsubtitle="subtitle" close-button-label="chiudi modale" scroll-inside="false">
+      <z-modal modal-id="modal" modal-title="title" modal-subtitle="subtitle" close-button-label="chiudi modale" scroll-inside="false">
         <mock:shadow-root>
         <dialog role="dialog" aria-describedby="modal-content" aria-labelledby="modal-title" class="modal-dialog" open="true">
           <div class="modal-container modal-container-scroll-outside" id="modal">

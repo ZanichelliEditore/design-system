@@ -1308,10 +1308,10 @@ export namespace Components {
     }
     interface ZModal {
         /**
-          * add role "alertdialog" to dialog (optional, default is false)
+          * add role "alertDialog" to dialog (optional, default is false)
           * @default false
          */
-        "alertdialog"?: boolean;
+        "alertDialog"?: boolean;
         /**
           * if true, the modal is closable (optional, default is true)
           * @default true
@@ -1334,15 +1334,15 @@ export namespace Components {
         /**
           * unique id
          */
-        "modalid": string;
+        "modalId": string;
         /**
           * subtitle (optional)
          */
-        "modalsubtitle"?: string;
+        "modalSubtitle"?: string;
         /**
           * title text (optional)
          */
-        "modaltitle"?: string;
+        "modalTitle"?: string;
         /**
           * open modal
          */
@@ -1385,27 +1385,27 @@ export namespace Components {
         /**
           * Action button text
          */
-        "actiontext"?: string;
+        "actionText"?: string;
         /**
           * Border position
           * @default "bottom"
          */
-        "borderposition"?: "top" | "bottom";
+        "borderPosition"?: "top" | "bottom";
         /**
           * Name of the icon on the left of the content
          */
-        "contenticonname"?: string;
+        "contentIconName"?: string;
         /**
           * Enable close icon
           * @default false
          */
-        "showclose"?: boolean;
+        "showClose"?: boolean;
         /**
           * Enable shadow.
           * @deprecated shadow is available only for the `sticky` version of the notification.
           * @default false
          */
-        "showshadow"?: boolean;
+        "showShadow"?: boolean;
         /**
           * Enable sticky notification bar.
           * @default false
@@ -4711,10 +4711,10 @@ declare namespace LocalJSX {
     }
     interface ZModal {
         /**
-          * add role "alertdialog" to dialog (optional, default is false)
+          * add role "alertDialog" to dialog (optional, default is false)
           * @default false
          */
-        "alertdialog"?: boolean;
+        "alertDialog"?: boolean;
         /**
           * if true, the modal is closable (optional, default is true)
           * @default true
@@ -4733,25 +4733,25 @@ declare namespace LocalJSX {
         /**
           * unique id
          */
-        "modalid"?: string;
+        "modalId"?: string;
         /**
           * subtitle (optional)
          */
-        "modalsubtitle"?: string;
+        "modalSubtitle"?: string;
         /**
           * title text (optional)
          */
-        "modaltitle"?: string;
+        "modalTitle"?: string;
         /**
-          * emitted on background click, returns modalid
+          * emitted on background click, returns modalId
          */
         "onModalBackgroundClick"?: (event: ZModalCustomEvent<any>) => void;
         /**
-          * emitted on close button click, returns modalid
+          * emitted on close button click, returns modalId
          */
         "onModalClose"?: (event: ZModalCustomEvent<any>) => void;
         /**
-          * emitted on modal header click, returns modalid
+          * emitted on modal header click, returns modalId
          */
         "onModalHeaderActive"?: (event: ZModalCustomEvent<any>) => void;
         /**
@@ -4796,16 +4796,16 @@ declare namespace LocalJSX {
         /**
           * Action button text
          */
-        "actiontext"?: string;
+        "actionText"?: string;
         /**
           * Border position
           * @default "bottom"
          */
-        "borderposition"?: "top" | "bottom";
+        "borderPosition"?: "top" | "bottom";
         /**
           * Name of the icon on the left of the content
          */
-        "contenticonname"?: string;
+        "contentIconName"?: string;
         /**
           * Call to action clicked
          */
@@ -4818,13 +4818,13 @@ declare namespace LocalJSX {
           * Enable close icon
           * @default false
          */
-        "showclose"?: boolean;
+        "showClose"?: boolean;
         /**
           * Enable shadow.
           * @deprecated shadow is available only for the `sticky` version of the notification.
           * @default false
          */
-        "showshadow"?: boolean;
+        "showShadow"?: boolean;
         /**
           * Enable sticky notification bar.
           * @default false
@@ -5941,11 +5941,11 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface ZModalAttributes {
-        "modalid": string;
-        "modaltitle": string;
-        "modalsubtitle": string;
+        "modalId": string;
+        "modalTitle": string;
+        "modalSubtitle": string;
         "closeButtonLabel": string;
-        "alertdialog": boolean;
+        "alertDialog": boolean;
         "closable": boolean;
         "scrollInside": boolean;
         "lockPageScroll": boolean;
@@ -5957,13 +5957,13 @@ declare namespace LocalJSX {
         "selectedTab": number;
     }
     interface ZNotificationAttributes {
-        "contenticonname": string;
-        "actiontext": string;
+        "contentIconName": string;
+        "actionText": string;
         "type": NotificationType;
-        "showclose": boolean;
-        "showshadow": boolean;
+        "showClose": boolean;
+        "showShadow": boolean;
         "sticky": boolean;
-        "borderposition": "top" | "bottom";
+        "borderPosition": "top" | "bottom";
     }
     interface ZOffcanvasAttributes {
         "variant": OffCanvasVariant;

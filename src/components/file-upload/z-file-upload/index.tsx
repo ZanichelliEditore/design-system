@@ -371,9 +371,9 @@ export class ZFileUpload implements ComponentInterface {
         {this._type == ZFileUploadType.DEFAULT ? this.renderDefaultMode() : this.renderDragDropMode()}
         {!!this.invalidFiles.size && this.showErrors && (
           <z-modal
-            modalid={`file-upload-${this.type}-error-modal`}
+            modalId={`file-upload-${this.type}-error-modal`}
             ref={(val) => (this.errorModal = val)}
-            modaltitle={this.errorModalTitle}
+            modalTitle={this.errorModalTitle}
             onModalClose={() => this.resetErrors()}
             onModalBackgroundClick={() => this.resetErrors()}
           >

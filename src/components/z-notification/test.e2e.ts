@@ -12,7 +12,7 @@ it("should render the given text content as accessible text", async () => {
 
 it("emits a notificationAction event when the component has an action element and the user clicks on it", async () => {
   const page = await newE2EPage();
-  await page.setContent('<z-notification actiontext="Azione">Testo della notifica</z-notification>');
+  await page.setContent('<z-notification action-text="Azione">Testo della notifica</z-notification>');
   const notificationActionSpy = await page.spyOnEvent("notificationAction");
 
   const actionElement = await page.find("z-notification >>> .action-button");
@@ -23,7 +23,7 @@ it("emits a notificationAction event when the component has an action element an
 
 it("emits a notificationClose event when the component has a close button and the user clicks on it", async () => {
   const page = await newE2EPage();
-  await page.setContent('<z-notification showclose="true">Testo della notifica</z-notification>');
+  await page.setContent('<z-notification show-close="true">Testo della notifica</z-notification>');
   const notificationActionSpy = await page.spyOnEvent("notificationClose");
 
   const closeButton = await page.find("z-notification >>> .close-button");

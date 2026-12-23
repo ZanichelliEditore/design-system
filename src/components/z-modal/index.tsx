@@ -15,23 +15,23 @@ import {ReactiveControllerHost} from "../../utils/reactive-controller";
 export class ZModal extends ReactiveControllerHost {
   /** unique id */
   @Prop()
-  modalid: string;
+  modalId: string;
 
   /** title text (optional) */
   @Prop()
-  modaltitle?: string;
+  modalTitle?: string;
 
   /** subtitle (optional) */
   @Prop()
-  modalsubtitle?: string;
+  modalSubtitle?: string;
 
   /** aria-label for close button (optional) */
   @Prop()
   closeButtonLabel = "chiudi modale";
 
-  /** add role "alertdialog" to dialog (optional, default is false) */
+  /** add role "alertDialog" to dialog (optional, default is false) */
   @Prop()
-  alertdialog?: boolean = false;
+  alertDialog?: boolean = false;
 
   /** if true, the modal is closable (optional, default is true) */
   @Prop()
@@ -53,32 +53,32 @@ export class ZModal extends ReactiveControllerHost {
 
   @Element() host: HTMLZModalElement;
 
-  /** emitted on close button click, returns modalid */
+  /** emitted on close button click, returns modalId */
   @Event()
   modalClose: EventEmitter;
 
   private emitModalClose(): void {
     if (this.closable) {
-      this.modalClose.emit({modalid: this.modalid});
+      this.modalClose.emit({modalId: this.modalId});
       this.resetPageScroll();
     }
   }
 
-  /** emitted on modal header click, returns modalid */
+  /** emitted on modal header click, returns modalId */
   @Event()
   modalHeaderActive: EventEmitter;
 
   private emitModalHeaderActive(): void {
-    this.modalHeaderActive.emit({modalid: this.modalid});
+    this.modalHeaderActive.emit({modalId: this.modalId});
   }
 
-  /** emitted on background click, returns modalid */
+  /** emitted on background click, returns modalId */
   @Event()
   modalBackgroundClick: EventEmitter;
 
   private emitBackgroundClick(): void {
     if (this.closable) {
-      this.modalBackgroundClick.emit({modalid: this.modalid});
+      this.modalBackgroundClick.emit({modalId: this.modalId});
       this.resetPageScroll();
     }
   }
@@ -178,7 +178,7 @@ export class ZModal extends ReactiveControllerHost {
         }}
         aria-labelledby="modal-title"
         aria-describedby="modal-content"
-        role={this.alertdialog ? "alertdialog" : undefined}
+        role={this.alertDialog ? "alertDialog" : undefined}
         ref={(el) => (this.dialog = el as HTMLDialogElement)}
         onClose={() => this.emitModalClose()}
         onCancel={(e) => this.handleEscape(e)}
@@ -189,19 +189,19 @@ export class ZModal extends ReactiveControllerHost {
             "modal-container-scroll-inside": this.scrollInside,
             "modal-container-scroll-outside": !this.scrollInside,
           }}
-          id={this.modalid}
+          id={this.modalId}
         >
           <header onClick={this.emitModalHeaderActive.bind(this)}>
             <div>
-              {this.modaltitle && <h1 id="modal-title">{this.modaltitle}</h1>}
+              {this.modalTitle && <h1 id="modal-title">{this.modalTitle}</h1>}
               {this.closeButtonSlot()}
             </div>
-            {this.modalsubtitle && (
+            {this.modalSubtitle && (
               <div
                 class="subtitle"
                 id="modal-subtitle"
               >
-                {this.modalsubtitle}
+                {this.modalSubtitle}
               </div>
             )}
           </header>
@@ -222,7 +222,7 @@ export class ZModal extends ReactiveControllerHost {
             "modal-background-scroll-outside": !this.scrollInside,
           }}
           data-action="modalBackground"
-          data-modal={this.modalid}
+          data-modal={this.modalId}
           onClick={() => {
             this.emitBackgroundClick();
             this.close();

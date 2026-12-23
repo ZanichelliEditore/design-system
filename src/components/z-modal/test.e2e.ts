@@ -5,7 +5,7 @@ describe("z-modal test end2end", () => {
     const page = await newE2EPage();
     await page.setContent(`
     <div>
-      <z-modal modalid="my-modal-short" modaltitle="My modal title" close-button-label="chiudi modale" alertdialog="false" closable="true" scroll-inside="true">
+      <z-modal modal-id="my-modal-short" modal-title="My modal title" close-button-label="chiudi modale" alert-dialog="false" closable="true" scroll-inside="true">
         <div slot="modalContent">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </div>
@@ -27,7 +27,7 @@ describe("z-modal test end2end", () => {
     await page.setContent(`
     <div>
       <input class="other-element" />
-      <z-modal modalid="my-modal-short" modaltitle="My modal title" close-button-label="chiudi modale" alertdialog="false" closable="true" scroll-inside="true">
+      <z-modal modal-id="my-modal-short" modal-title="My modal title" close-button-label="chiudi modale" alert-dialog="false" closable="true" scroll-inside="true">
         <div slot="modalContent">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </div>
@@ -49,7 +49,7 @@ describe("z-modal test end2end", () => {
     await page.setContent(`
     <div>
       <input class="other-element" />
-      <z-modal modalid="my-modal-short" modaltitle="My modal title" closable="false" alertdialog="false" scroll-inside="true">
+      <z-modal modal-id="my-modal-short" modal-title="My modal title" closable="false" alert-dialog="false" scroll-inside="true">
         <div slot="modalContent">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </div>
@@ -71,7 +71,7 @@ describe("z-modal test end2end", () => {
     await page.setContent(`
     <main>
       <input class="other-element" />
-      <z-modal modalid="my-modal-short" modaltitle="My modal title" closable="true" alertdialog="false" scroll-inside="true">
+      <z-modal modal-id="my-modal-short" modal-title="My modal title" closable="true" alert-dialog="false" scroll-inside="true">
         <div slot="modalContent">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </div>
@@ -95,8 +95,8 @@ describe("z-modal test end2end", () => {
     const page = await newE2EPage();
     await page.setContent(`
         <main>
-          <z-modal modalid='modal1' modaltitle='Titolo modale' modalsubtitle='Sottotitolo modale' close-button-label='Chiudi'
-            alertdialog='false' closable='true' scroll-inside='true' lock-page-scroll='true'>
+          <z-modal modal-id='modal1' modal-title='Titolo modale' modal-subtitle='Sottotitolo modale' close-button-label='Chiudi'
+            alert-dialog='false' closable='true' scroll-inside='true' lock-page-scroll='true'>
             <div slot="modalContent">
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
               <z-button onclick="closeZModal()">close</z-button>
@@ -133,8 +133,8 @@ describe("z-modal test end2end", () => {
     await page.setContent(`
         <main>
           <input class="other-element" />
-          <z-modal modalid='modal1' modaltitle='Titolo modale' modalsubtitle='Sottotitolo modale' close-button-label='Chiudi'
-            alertdialog='false' closable='true' scroll-inside='true' lock-page-scroll='true'>
+          <z-modal modal-id='modal1' modal-title='Titolo modale' modal-subtitle='Sottotitolo modale' close-button-label='Chiudi'
+            alert-dialog='false' closable='true' scroll-inside='true' lock-page-scroll='true'>
             <div slot="modalContent">
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
               <z-button onclick="closeZModal()">close</z-button>
@@ -177,8 +177,8 @@ describe("z-modal test end2end", () => {
     const page = await newE2EPage();
     await page.setContent(`
         <main>
-          <z-modal modalid='modal1' modaltitle='Titolo modale' modalsubtitle='Sottotitolo modale' close-button-label='Chiudi'
-            alertdialog='false' closable='true' scroll-inside='true' lock-page-scroll='false'>
+          <z-modal modal-id='modal1' modal-title='Titolo modale' modal-subtitle='Sottotitolo modale' close-button-label='Chiudi'
+            alert-dialog='false' closable='true' scroll-inside='true' lock-page-scroll='false'>
             <div slot="modalContent">
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
               <z-button onclick="closeZModal()">close</z-button>
