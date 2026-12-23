@@ -5,23 +5,23 @@
 
 ## Properties
 
-| Property        | Attribute       | Description                                | Type      | Default     |
-| --------------- | --------------- | ------------------------------------------ | --------- | ----------- |
-| `buttonid`      | `buttonid`      | id, should be unique                       | `string`  | `undefined` |
-| `counter`       | `counter`       | occurrences counter (optional)             | `number`  | `undefined` |
-| `desclabel`     | `desclabel`     | label content (descending)                 | `string`  | `undefined` |
-| `isselected`    | `isselected`    | selected flag (optional)                   | `boolean` | `false`     |
-| `label`         | `label`         | label content (ascending)                  | `string`  | `undefined` |
-| `sortasc`       | `sortasc`       | sortable flag (optional)                   | `boolean` | `true`      |
-| `sortlabelasc`  | `sortlabelasc`  | sort label content (ascending) (optional)  | `string`  | `"A-Z"`     |
-| `sortlabeldesc` | `sortlabeldesc` | sort label content (descending) (optional) | `string`  | `"Z-A"`     |
+| Property        | Attribute         | Description                                | Type      | Default     |
+| --------------- | ----------------- | ------------------------------------------ | --------- | ----------- |
+| `buttonId`      | `button-id`       | id, should be unique                       | `string`  | `undefined` |
+| `counter`       | `counter`         | occurrences counter (optional)             | `number`  | `undefined` |
+| `descLabel`     | `desc-label`      | label content (descending)                 | `string`  | `undefined` |
+| `isSelected`    | `is-selected`     | selected flag (optional)                   | `boolean` | `false`     |
+| `label`         | `label`           | label content (ascending)                  | `string`  | `undefined` |
+| `sortAsc`       | `sort-asc`        | sortable flag (optional)                   | `boolean` | `true`      |
+| `sortLabelAsc`  | `sort-label-asc`  | sort label content (ascending) (optional)  | `string`  | `"A-Z"`     |
+| `sortLabelDesc` | `sort-label-desc` | sort label content (descending) (optional) | `string`  | `"Z-A"`     |
 
 
 ## Events
 
 | Event             | Description                                                     | Type               |
 | ----------------- | --------------------------------------------------------------- | ------------------ |
-| `buttonSortClick` | sorting direction click event, returns `buttonid` and `sortAsc` | `CustomEvent<any>` |
+| `buttonSortClick` | sorting direction click event, returns `buttonId` and `sortAsc` | `CustomEvent<any>` |
 
 
 ## Dependencies

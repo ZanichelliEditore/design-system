@@ -46,7 +46,7 @@ describe("Suite test ZButtonSort", () => {
       components: [ZButtonSort],
       html: `<z-button-sort></z-button-sort>`,
     });
-    page.rootInstance.isselected = true;
+    page.rootInstance.isSelected = true;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
       <z-button-sort>
@@ -67,8 +67,8 @@ describe("Suite test ZButtonSort", () => {
       components: [ZButtonSort],
       html: `<z-button-sort></z-button-sort>`,
     });
-    page.rootInstance.isselected = true;
-    page.rootInstance.sortasc = false;
+    page.rootInstance.isSelected = true;
+    page.rootInstance.sortAsc = false;
     await page.waitForChanges();
     expect(page.root).toEqualHtml(`
       <z-button-sort>
@@ -91,16 +91,16 @@ describe("Suite test ZButtonSort", () => {
     });
 
     const button = page.root.shadowRoot.querySelector("button");
-    expect(page.rootInstance.isselected).toEqual(false);
-    expect(page.rootInstance.sortasc).toEqual(true);
+    expect(page.rootInstance.isSelected).toEqual(false);
+    expect(page.rootInstance.sortAsc).toEqual(true);
     button.click();
     await page.waitForChanges();
-    expect(page.rootInstance.isselected).toEqual(true);
-    expect(page.rootInstance.sortasc).toEqual(true);
+    expect(page.rootInstance.isSelected).toEqual(true);
+    expect(page.rootInstance.sortAsc).toEqual(true);
     button.click();
     await page.waitForChanges();
-    expect(page.rootInstance.isselected).toEqual(true);
-    expect(page.rootInstance.sortasc).toEqual(false);
+    expect(page.rootInstance.isSelected).toEqual(true);
+    expect(page.rootInstance.sortAsc).toEqual(false);
   });
 
   it("Test ZButtonSort has ellipsis", async () => {

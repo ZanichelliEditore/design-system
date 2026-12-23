@@ -332,13 +332,13 @@ export namespace Components {
          */
         "htmlAriaLabel"?: string;
         /**
+          * Identifier, should be unique.
+         */
+        "htmlId"?: string;
+        /**
           * `role` attribute for the internal button element. Used for accessibility.
          */
         "htmlRole"?: string;
-        /**
-          * Identifier, should be unique.
-         */
-        "htmlid"?: string;
         /**
           * `z-icon` name to use (optional).
          */
@@ -376,7 +376,7 @@ export namespace Components {
         /**
           * id, should be unique
          */
-        "buttonid": string;
+        "buttonId": string;
         /**
           * occurrences counter (optional)
          */
@@ -384,12 +384,12 @@ export namespace Components {
         /**
           * label content (descending)
          */
-        "desclabel"?: string;
+        "descLabel"?: string;
         /**
           * selected flag (optional)
           * @default false
          */
-        "isselected"?: boolean;
+        "isSelected"?: boolean;
         /**
           * label content (ascending)
          */
@@ -398,17 +398,17 @@ export namespace Components {
           * sortable flag (optional)
           * @default true
          */
-        "sortasc"?: boolean;
+        "sortAsc"?: boolean;
         /**
           * sort label content (ascending) (optional)
           * @default "A-Z"
          */
-        "sortlabelasc"?: string;
+        "sortLabelAsc"?: string;
         /**
           * sort label content (descending) (optional)
           * @default "Z-A"
          */
-        "sortlabeldesc"?: string;
+        "sortLabelDesc"?: string;
     }
     /**
      * ZCard component.
@@ -3655,13 +3655,13 @@ declare namespace LocalJSX {
          */
         "htmlAriaLabel"?: string;
         /**
+          * Identifier, should be unique.
+         */
+        "htmlId"?: string;
+        /**
           * `role` attribute for the internal button element. Used for accessibility.
          */
         "htmlRole"?: string;
-        /**
-          * Identifier, should be unique.
-         */
-        "htmlid"?: string;
         /**
           * `z-icon` name to use (optional).
          */
@@ -3699,7 +3699,7 @@ declare namespace LocalJSX {
         /**
           * id, should be unique
          */
-        "buttonid"?: string;
+        "buttonId"?: string;
         /**
           * occurrences counter (optional)
          */
@@ -3707,35 +3707,35 @@ declare namespace LocalJSX {
         /**
           * label content (descending)
          */
-        "desclabel"?: string;
+        "descLabel"?: string;
         /**
           * selected flag (optional)
           * @default false
          */
-        "isselected"?: boolean;
+        "isSelected"?: boolean;
         /**
           * label content (ascending)
          */
         "label"?: string;
         /**
-          * sorting direction click event, returns `buttonid` and `sortAsc`
+          * sorting direction click event, returns `buttonId` and `sortAsc`
          */
         "onButtonSortClick"?: (event: ZButtonSortCustomEvent<any>) => void;
         /**
           * sortable flag (optional)
           * @default true
          */
-        "sortasc"?: boolean;
+        "sortAsc"?: boolean;
         /**
           * sort label content (ascending) (optional)
           * @default "A-Z"
          */
-        "sortlabelasc"?: string;
+        "sortLabelAsc"?: string;
         /**
           * sort label content (descending) (optional)
           * @default "Z-A"
          */
-        "sortlabeldesc"?: string;
+        "sortLabelDesc"?: string;
     }
     /**
      * ZCard component.
@@ -5701,7 +5701,7 @@ declare namespace LocalJSX {
         "htmlRole": string;
         "href": string;
         "target": string;
-        "htmlid": string;
+        "htmlId": string;
         "name": string;
         "disabled": boolean;
         "type": ButtonType;
@@ -5711,14 +5711,14 @@ declare namespace LocalJSX {
         "size": ButtonSize | ControlSize;
     }
     interface ZButtonSortAttributes {
-        "buttonid": string;
+        "buttonId": string;
         "label": string;
-        "desclabel": string;
+        "descLabel": string;
         "counter": number;
-        "sortlabelasc": string;
-        "sortlabeldesc": string;
-        "isselected": boolean;
-        "sortasc": boolean;
+        "sortLabelAsc": string;
+        "sortLabelDesc": string;
+        "isSelected": boolean;
+        "sortAsc": boolean;
     }
     interface ZCardAttributes {
         "variant": CardVariant;

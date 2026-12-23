@@ -9,7 +9,7 @@ import {Breakpoints} from "../../constants/breakpoints";
 export class ZButtonSort implements ComponentInterface {
   /** id, should be unique */
   @Prop()
-  buttonid: string;
+  buttonId: string;
 
   /** label content (ascending) */
   @Prop()
@@ -17,7 +17,7 @@ export class ZButtonSort implements ComponentInterface {
 
   /** label content (descending) */
   @Prop()
-  desclabel?: string;
+  descLabel?: string;
 
   /** occurrences counter (optional) */
   @Prop()
@@ -25,38 +25,38 @@ export class ZButtonSort implements ComponentInterface {
 
   /** sort label content (ascending) (optional) */
   @Prop()
-  sortlabelasc?: string = "A-Z";
+  sortLabelAsc?: string = "A-Z";
 
   /** sort label content (descending) (optional) */
   @Prop()
-  sortlabeldesc?: string = "Z-A";
+  sortLabelDesc?: string = "Z-A";
 
   /** selected flag (optional) */
   @Prop({mutable: true})
-  isselected?: boolean = false;
+  isSelected?: boolean = false;
 
   /** sortable flag (optional) */
   @Prop({mutable: true})
-  sortasc?: boolean = true;
+  sortAsc?: boolean = true;
 
   @State()
   allowTooltip = false;
 
   private ellipsis?: HTMLSpanElement;
 
-  /** sorting direction click event, returns `buttonid` and `sortAsc` */
+  /** sorting direction click event, returns `buttonId` and `sortAsc` */
   @Event()
   buttonSortClick: EventEmitter;
 
   private emitButtonSortClick(): void {
-    if (!this.isselected) {
-      this.isselected = true;
+    if (!this.isSelected) {
+      this.isSelected = true;
     } else {
-      this.sortasc = !this.sortasc;
+      this.sortAsc = !this.sortAsc;
     }
     this.buttonSortClick.emit({
-      buttonid: this.buttonid,
-      sortAsc: this.sortasc,
+      buttonId: this.buttonId,
+      sortAsc: this.sortAsc,
     });
   }
 
@@ -67,7 +67,7 @@ export class ZButtonSort implements ComponentInterface {
   }
 
   private setButtonTitle(): string {
-    return this.allowTooltip ? `${this.sortasc ? this.label : this.desclabel}` : "";
+    return this.allowTooltip ? `${this.sortAsc ? this.label : this.descLabel}` : "";
   }
 
   private elementHasEllipsis(): boolean {
@@ -78,18 +78,18 @@ export class ZButtonSort implements ComponentInterface {
     return (
       <button
         title={this.setButtonTitle()}
-        id={this.buttonid}
-        class={{selected: this.isselected}}
+        id={this.buttonId}
+        class={{selected: this.isSelected}}
         onClick={() => this.emitButtonSortClick()}
       >
         <span
           ref={(el) => (this.ellipsis = el as HTMLSpanElement)}
           class="ellipsis"
         >
-          {!this.sortasc && this.desclabel ? this.desclabel : this.label}
+          {!this.sortAsc && this.descLabel ? this.descLabel : this.label}
         </span>
         <span class="counter">{this.counter && ` (${this.counter})`}</span>
-        <span class="sort">{this.sortasc ? this.sortlabelasc : this.sortlabeldesc}</span>
+        <span class="sort">{this.sortAsc ? this.sortLabelAsc : this.sortLabelDesc}</span>
         <z-icon
           name="caret-up-down"
           width={16}

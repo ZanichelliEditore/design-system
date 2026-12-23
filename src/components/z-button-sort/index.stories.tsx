@@ -8,11 +8,11 @@ const StoryMeta = {
   args: {
     label: "sort",
     counter: 3,
-    desclabel: "label DESC",
-    sortlabelasc: "1-9",
-    sortlabeldesc: "9-1",
-    isselected: true,
-    sortasc: true,
+    descLabel: "label DESC",
+    sortLabelAsc: "1-9",
+    sortLabelDesc: "9-1",
+    isSelected: true,
+    sortAsc: true,
   },
   render: (args) => <z-button-sort {...args}></z-button-sort>,
 } satisfies Meta<ZButtonSort>;

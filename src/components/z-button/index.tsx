@@ -32,7 +32,7 @@ export class ZButton implements ComponentInterface {
 
   /** Identifier, should be unique. */
   @Prop()
-  htmlid?: string;
+  htmlId?: string;
 
   /** HTML button name attribute. */
   @Prop()
@@ -70,7 +70,7 @@ export class ZButton implements ComponentInterface {
 
   private get attributes(): JSXBase.HTMLAttributes<HTMLAnchorElement | HTMLButtonElement> {
     return {
-      "id": this.htmlid,
+      "id": this.htmlId,
       "class": {
         "z-button--container": true,
         "z-button--has-text": this.hasText,
