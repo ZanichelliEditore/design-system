@@ -65,13 +65,13 @@ describe("Suite test ZSearchbar", () => {
   it("Simple searchbar", async () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
-      html: `<z-searchbar htmlid="my-id"></z-searchbar>`,
+      html: `<z-searchbar html-id="my-id"></z-searchbar>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-searchbar htmlid="my-id">
+      <z-searchbar html-id="my-id">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" autocomplete="off"></z-input>
           </div>
         </mock:shadow-root>
       </z-searchbar>
@@ -81,13 +81,13 @@ describe("Suite test ZSearchbar", () => {
   it("Autocomplete searchbar without search", async () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
-      html: `<z-searchbar htmlid="my-id" autocomplete="true" prevent-submit="true"></z-searchbar>`,
+      html: `<z-searchbar html-id="my-id" autocomplete="true" prevent-submit="true"></z-searchbar>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-searchbar class="has-results" htmlid="my-id" autocomplete="true" prevent-submit="true">
+      <z-searchbar class="has-results" html-id="my-id" autocomplete="true" prevent-submit="true">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" autocomplete="off"></z-input>
           </div>
         </mock:shadow-root>
       </z-searchbar>
@@ -98,7 +98,7 @@ describe("Suite test ZSearchbar", () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
       html: `<z-searchbar
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='${JSON.stringify(getItems())}'
         show-search-button="true"
@@ -112,7 +112,7 @@ describe("Suite test ZSearchbar", () => {
     expect(page.root).toEqualHtml(`
       <z-searchbar
         class="has-submit has-results"
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='${JSON.stringify(getItems())}'
         show-search-button="true"
@@ -121,7 +121,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item" label="search" htmlarialabel="search and select option" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" value="item" label="search" htmlarialabel="search and select option" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id" aria-label="search and select option">
                 ${searchHelper()}
@@ -139,7 +139,7 @@ describe("Suite test ZSearchbar", () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
       html: `<z-searchbar
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='${JSON.stringify(getItems())}'
         show-search-button="true"
@@ -152,7 +152,7 @@ describe("Suite test ZSearchbar", () => {
     expect(page.root).toEqualHtml(`
       <z-searchbar
         class="has-submit has-results"
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='${JSON.stringify(getItems())}'
         results-count="1"
@@ -160,7 +160,7 @@ describe("Suite test ZSearchbar", () => {
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id">
                 ${searchHelper()}
@@ -190,7 +190,7 @@ describe("Suite test ZSearchbar", () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
       html: `<z-searchbar
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         prevent-submit="true"
         results-items='[]'
@@ -203,14 +203,14 @@ describe("Suite test ZSearchbar", () => {
     expect(page.root).toEqualHtml(`
       <z-searchbar
         class="has-results"
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         prevent-submit="true"
         results-items="[]"
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <div class="item-no-results body-3 mobile-body-4">
                 Non abbiamo trovato risultati per <b>item</b>
@@ -233,7 +233,7 @@ describe("Suite test ZSearchbar", () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
       html: `<z-searchbar
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='[]'
         show-search-button="true"
@@ -246,14 +246,14 @@ describe("Suite test ZSearchbar", () => {
     expect(page.root).toEqualHtml(`
       <z-searchbar
         class="has-submit has-results"
-        htmlid="my-id"
+        html-id="my-id"
         autocomplete="true"
         results-items='[]'
         show-search-button="true"
       >
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" value="item" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" value="item" autocomplete="off"></z-input>
             <div class="results z-scrollbar">
               <z-list role="listbox" id="list-my-id">
                 ${searchHelper()}
@@ -269,13 +269,13 @@ describe("Suite test ZSearchbar", () => {
   it("Simple searchbar change size", async () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
-      html: `<z-searchbar htmlid="my-id" show-search-button="true" size="small"></z-searchbar>`,
+      html: `<z-searchbar html-id="my-id" show-search-button="true" size="small"></z-searchbar>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-searchbar class="has-submit" htmlid="my-id" show-search-button="true" size="small">
+      <z-searchbar class="has-submit" html-id="my-id" show-search-button="true" size="small">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="small" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="small" autocomplete="off"></z-input>
           </div>
           <z-button size="small" variant="primary">CERCA</z-button>
         </mock:shadow-root>
@@ -286,13 +286,13 @@ describe("Suite test ZSearchbar", () => {
   it("Simple searchbar change button variant, label and custom placeholder", async () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
-      html: `<z-searchbar htmlid="my-id" show-search-button="true" variant="secondary" search-button-label="cliccami" placeholder="Scrivi qui"></z-searchbar>`,
+      html: `<z-searchbar html-id="my-id" show-search-button="true" variant="secondary" search-button-label="cliccami" placeholder="Scrivi qui"></z-searchbar>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-searchbar class="has-submit" htmlid="my-id" show-search-button="true" variant="secondary" search-button-label="cliccami" placeholder="Scrivi qui">
+      <z-searchbar class="has-submit" html-id="my-id" show-search-button="true" variant="secondary" search-button-label="cliccami" placeholder="Scrivi qui">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" placeholder="Scrivi qui" htmlarialabel="Scrivi qui" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" placeholder="Scrivi qui" htmlarialabel="Scrivi qui" autocomplete="off"></z-input>
           </div>
           <z-button size="big" variant="secondary">cliccami</z-button>
         </mock:shadow-root>
@@ -303,13 +303,13 @@ describe("Suite test ZSearchbar", () => {
   it("Simple searchbar with search button icon only and custom placeholder", async () => {
     const page = await newSpecPage({
       components: [ZSearchbar],
-      html: `<z-searchbar htmlid="my-id" placeholder="Scrivi qui" show-search-button="true" search-button-icon-only="true"></z-searchbar>`,
+      html: `<z-searchbar html-id="my-id" placeholder="Scrivi qui" show-search-button="true" search-button-icon-only="true"></z-searchbar>`,
     });
     expect(page.root).toEqualHtml(`
-      <z-searchbar class="has-submit" htmlid="my-id" placeholder="Scrivi qui" show-search-button="true" search-button-icon-only="true">
+      <z-searchbar class="has-submit" html-id="my-id" placeholder="Scrivi qui" show-search-button="true" search-button-icon-only="true">
         <mock:shadow-root>
           <div class="input-container">
-            <z-input htmlid="input-my-id" size="big" htmlarialabel="Scrivi qui" placeholder="Scrivi qui" autocomplete="off"></z-input>
+            <z-input htmlId="input-my-id" size="big" htmlarialabel="Scrivi qui" placeholder="Scrivi qui" autocomplete="off"></z-input>
           </div>
           <z-button icon="search" size="big" variant="primary" aria-label="CERCA"></z-button>
         </mock:shadow-root>

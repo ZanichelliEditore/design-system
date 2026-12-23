@@ -1437,7 +1437,7 @@ export namespace Components {
           * Open the content transitioning to a specified direction. The `up` direction always show the `overlay`, also when the variant is `pushcontent`.
           * @default TransitionDirection.LEFT
          */
-        "transitiondirection"?: TransitionDirection;
+        "transitionDirection"?: TransitionDirection;
         /**
           * Offcanvas variant. - `overlay`: The offcanvas covers the page content putting an overlay. - `pushcontent`: The offcanvas isn't absolutely positioned and "pushes" the page content. > NB: `pushcontent` variant may need some extra style tuning of the context around the component to work properly. Also, the `pushcontent` variant doesn't have the open/close transition.
           * @default OffCanvasVariant.PUSHCONTENT
@@ -1633,7 +1633,7 @@ export namespace Components {
           * The id of the searchbar element
           * @default `searchbar-${randomId()}`
          */
-        "htmlid": string;
+        "htmlId": string;
         /**
           * The input label
          */
@@ -4860,7 +4860,7 @@ declare namespace LocalJSX {
           * Open the content transitioning to a specified direction. The `up` direction always show the `overlay`, also when the variant is `pushcontent`.
           * @default TransitionDirection.LEFT
          */
-        "transitiondirection"?: TransitionDirection;
+        "transitionDirection"?: TransitionDirection;
         /**
           * Offcanvas variant. - `overlay`: The offcanvas covers the page content putting an overlay. - `pushcontent`: The offcanvas isn't absolutely positioned and "pushes" the page content. > NB: `pushcontent` variant may need some extra style tuning of the context around the component to work properly. Also, the `pushcontent` variant doesn't have the open/close transition.
           * @default OffCanvasVariant.PUSHCONTENT
@@ -5072,7 +5072,7 @@ declare namespace LocalJSX {
           * The id of the searchbar element
           * @default `searchbar-${randomId()}`
          */
-        "htmlid"?: string;
+        "htmlId"?: string;
         /**
           * The input label
          */
@@ -5968,7 +5968,7 @@ declare namespace LocalJSX {
     interface ZOffcanvasAttributes {
         "variant": OffCanvasVariant;
         "open": boolean;
-        "transitiondirection": TransitionDirection;
+        "transitionDirection": TransitionDirection;
         "skipLoadAnimation": boolean;
         "showBackdrop": boolean;
     }
@@ -6015,7 +6015,7 @@ declare namespace LocalJSX {
         "titleHtmlTag": string;
     }
     interface ZSearchbarAttributes {
-        "htmlid": string;
+        "htmlId": string;
         "preventSubmit": boolean;
         "label": string;
         "htmlAriaLabel": string;

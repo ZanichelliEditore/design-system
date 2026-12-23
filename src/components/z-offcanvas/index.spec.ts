@@ -11,7 +11,7 @@ describe("Suite test ZOffcanvas", () => {
     });
 
     expect(page.root).toEqualHtml(`
-			<z-offcanvas open transitiondirection="left" variant="pushcontent">
+			<z-offcanvas open transition-direction="left" variant="pushcontent">
 				<div class="canvas-container">
 					<div class="canvas-content z-scrollbar" tabindex="-1">
 						<div slot="canvasContent"></div>
@@ -30,7 +30,7 @@ describe("Suite test ZOffcanvas", () => {
     });
 
     expect(page.root).toEqualHtml(`
-			<z-offcanvas open transitiondirection="left" variant="overlay" aria-modal="true" role="dialog">
+			<z-offcanvas open transition-direction="left" variant="overlay" aria-modal="true" role="dialog">
 				<div class="canvas-container">
 					<div class="canvas-content z-scrollbar" tabindex="-1">
 						<div slot="canvasContent"></div>
@@ -41,16 +41,16 @@ describe("Suite test ZOffcanvas", () => {
     `);
   });
 
-  it("Should force overlay presence when 'transitiondirection' is set to 'up'", async () => {
+  it("Should force overlay presence when 'transition-direction' is set to 'up'", async () => {
     const page = await newSpecPage({
       components: [ZOffcanvas],
-      html: `<z-offcanvas open variant="pushcontent" transitiondirection="up">
+      html: `<z-offcanvas open variant="pushcontent" transition-direction="up">
         <div slot="canvasContent"></div>
       </z-offcanvas>`,
     });
 
     expect(page.root).toEqualHtml(`
-			<z-offcanvas open transitiondirection="up" variant="pushcontent">
+			<z-offcanvas open transition-direction="up" variant="pushcontent">
 				<div class="canvas-container">
 					<div class="canvas-content z-scrollbar" tabindex="-1">
 						<div slot="canvasContent"></div>

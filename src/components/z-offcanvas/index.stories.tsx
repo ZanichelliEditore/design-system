@@ -27,7 +27,7 @@ const StoryMeta = {
       },
       options: Object.values(OffCanvasVariant),
     },
-    transitiondirection: {
+    transitionDirection: {
       control: {
         type: "inline-radio",
       },
@@ -45,7 +45,7 @@ const StoryMeta = {
   args: {
     "open": true,
     "showBackdrop": true,
-    "transitiondirection": TransitionDirection.RIGHT,
+    "transitionDirection": TransitionDirection.RIGHT,
     "variant": OffCanvasVariant.OVERLAY,
     "--z-offcanvas--top-space": "0px",
     "--z-offcanvas--container-width": "375px",
@@ -63,7 +63,7 @@ let offcanvasRef: HTMLZOffcanvasElement;
 export const OverlayTransitionDirectionRight = {
   parameters: {
     controls: {
-      exclude: ["transitiondirection"],
+      exclude: ["transitionDirection"],
     },
   },
   render: (args) => (
@@ -95,7 +95,7 @@ export const OverlayTransitionDirectionRight = {
 export const OverlayTransitionDirectionLeft = {
   parameters: {
     controls: {
-      exclude: ["transitiondirection"],
+      exclude: ["transitionDirection"],
     },
   },
   render: (args) => (
@@ -108,7 +108,7 @@ export const OverlayTransitionDirectionLeft = {
         {...args}
         style={extractCSSVars(args)}
         variant={OffCanvasVariant.OVERLAY}
-        transitiondirection={TransitionDirection.LEFT}
+        transitionDirection={TransitionDirection.LEFT}
       >
         <div slot="canvasContent">
           <p>{DEMO_TEXT}</p>
@@ -121,7 +121,7 @@ export const OverlayTransitionDirectionLeft = {
 export const TransitionDirectionUp = {
   parameters: {
     controls: {
-      exclude: ["variant", "transitiondirection", "--z-offcanvas--top-space", "--z-offcanvas--container-width"],
+      exclude: ["variant", "transitionDirection", "--z-offcanvas--top-space", "--z-offcanvas--container-width"],
     },
   },
   args: {
@@ -137,7 +137,7 @@ export const TransitionDirectionUp = {
         {...args}
         style={extractCSSVars(args)}
         variant={OffCanvasVariant.OVERLAY}
-        transitiondirection={TransitionDirection.UP}
+        transitionDirection={TransitionDirection.UP}
       >
         <div slot="canvasContent">
           <p>{DEMO_TEXT}</p>
@@ -154,11 +154,11 @@ export const PushContent = {
     },
   },
   args: {
-    transitiondirection: TransitionDirection.RIGHT,
+    transitionDirection: TransitionDirection.RIGHT,
   },
   render: (args) => (
     <div
-      class={{"pushcontent-story": true, [args.transitiondirection]: true}}
+      class={{"pushcontent-story": true, [args.transitionDirection]: true}}
       id="offcanvas-story-container"
     >
       <z-offcanvas

@@ -259,7 +259,7 @@ export const PopoverInsideTransformedElement = {
         open offcanvas
       </z-button>
       <z-offcanvas
-        transitiondirection={TransitionDirection.UP}
+        transitionDirection={TransitionDirection.UP}
         showBackdrop
         ref={(el) => (offcanvas = el)}
       >

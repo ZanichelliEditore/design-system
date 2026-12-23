@@ -39,7 +39,7 @@ const StoryMeta = {
     "searchHelperLabel": "Cerca {searchString}",
     "resultsItems": [{label: "first item"}, {label: "second item"}, {label: "third item"}, {label: "fourth item"}],
     "sortResultsItems": false,
-    "htmlid": "myId",
+    "htmlId": "myId",
     "placeholder": "my placeholder",
     "value": "",
     "label": "",
@@ -67,11 +67,11 @@ export const Default = {} satisfies Story;
 export const SimpleSearch = {
   parameters: {
     controls: {
-      include: ["value", "placeholder", "htmlid", "size", "label", "html-aria-label"],
+      include: ["value", "placeholder", "htmlId", "size", "label", "html-aria-label"],
     },
   },
   args: {
-    htmlid: "myIdSimple",
+    htmlId: "myIdSimple",
     preventSubmit: false,
     autocomplete: false,
   },
@@ -80,7 +80,7 @@ export const SimpleSearch = {
 export const Autocomplete = {
   args: {
     autocomplete: true,
-    htmlid: "myIdAutocomplete",
+    htmlId: "myIdAutocomplete",
     showSearchButton: false,
     searchButtonIconOnly: false,
     searchButtonLabel: "Cliccami",
@@ -90,7 +90,7 @@ export const Autocomplete = {
 export const AutocompleteWithComplexItems = {
   args: {
     autocomplete: true,
-    htmlid: "myIdGroupedAutocomplete",
+    htmlId: "myIdGroupedAutocomplete",
     showSearchButton: false,
     searchButtonIconOnly: false,
     searchButtonLabel: "Cliccami",
@@ -142,7 +142,7 @@ export const AutocompleteWithComplexItems = {
 export const AutocompleteWithComplexTreeItems = {
   args: {
     autocomplete: true,
-    htmlid: "myIdGroupedAutocomplete",
+    htmlId: "myIdGroupedAutocomplete",
     showSearchButton: false,
     searchButtonIconOnly: false,
     searchButtonLabel: "Cliccami",

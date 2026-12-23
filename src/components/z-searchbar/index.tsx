@@ -36,7 +36,7 @@ export class ZSearchbar implements ComponentInterface {
 
   /** The id of the searchbar element */
   @Prop({reflect: true})
-  htmlid = `searchbar-${randomId()}`;
+  htmlId = `searchbar-${randomId()}`;
 
   /** Prevent submit action */
   @Prop()
@@ -320,7 +320,7 @@ export class ZSearchbar implements ComponentInterface {
   private renderItem(item: SearchbarItem, index: number): HTMLZListElementElement {
     return (
       <z-list-element
-        id={`list-item-${this.htmlid}-${index}`}
+        id={`list-item-${this.htmlId}-${index}`}
         role="presentation"
         htmlTabindex={-1}
         onKeyDown={(e: KeyboardEvent) => this.onListItemKeyDown(e, item)}
@@ -424,7 +424,7 @@ export class ZSearchbar implements ComponentInterface {
         <div class="input-container">
           <z-input
             ref={(el) => (this.inputRef = el)}
-            htmlId={`input-${this.htmlid}`}
+            htmlId={`input-${this.htmlId}`}
             message={false}
             placeholder={this.placeholder}
             onStopTyping={(e: CustomEvent) => this.handleStopTyping(e)}
@@ -463,14 +463,14 @@ export class ZSearchbar implements ComponentInterface {
               ) : (
                 <z-list
                   role="listbox"
-                  id={`list-${this.htmlid}`}
+                  id={`list-${this.htmlId}`}
                   aria-label={this.htmlAriaLabel || this.label || undefined}
                 >
                   {this.autocomplete && !this.preventSubmit && !!this.searchString && (
                     <z-list-element
                       role="presentation"
                       htmlTabindex={-1}
-                      id={`list-item-${this.htmlid}-search`}
+                      id={`list-item-${this.htmlId}-search`}
                       onKeyDown={(e: KeyboardEvent) => this.onSearchHelperKeyDown(e)}
                       onClick={() => this.emitSearchSubmit()}
                     >
@@ -505,7 +505,7 @@ export class ZSearchbar implements ComponentInterface {
                     <z-list-element
                       role="presentation"
                       htmlTabindex={-1}
-                      id={`list-item-${this.htmlid}-show-all`}
+                      id={`list-item-${this.htmlId}-show-all`}
                     >
                       <div
                         role="option"

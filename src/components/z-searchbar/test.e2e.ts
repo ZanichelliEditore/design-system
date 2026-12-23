@@ -72,7 +72,7 @@ describe("z-searchbar test end2end", () => {
         sort-results-items="false"
         value=""
         placeholder="my placeholder"
-        htmlid="myIdAutocomplete"
+        html-id="myIdAutocomplete"
         style="
           --z-searchbar-results-height: ;
           --z-searchbar-tag-text-color: var(--color-primary03);

@@ -12,7 +12,7 @@
   font-weight: var(--font-rg);
 }
 
-:host([variant="pushcontent"]:not([transitiondirection="up"])) {
+:host([variant="pushcontent"]:not([transition-direction="up"])) {
   overflow: hidden;
 }
 
@@ -38,35 +38,35 @@
   height: calc(100% - var(--z-offcanvas--top-space, 0px));
 }
 
-:host([transitiondirection="right"]) > .canvas-container {
+:host([transition-direction="right"]) > .canvas-container {
   transform: translateX(-100%);
 }
 
-:host([transitiondirection="left"]) > .canvas-container {
+:host([transition-direction="left"]) > .canvas-container {
   transform: translateX(100%);
 }
 
-:host([open][transitiondirection="right"]) > .canvas-container,
-:host([open][transitiondirection="left"]) > .canvas-container {
+:host([open][transition-direction="right"]) > .canvas-container,
+:host([open][transition-direction="left"]) > .canvas-container {
   transform: translateX(0);
 }
 
-:host([transitiondirection="up"]) > .canvas-container {
+:host([transition-direction="up"]) > .canvas-container {
   top: auto;
   bottom: 0;
   height: var(--z-offcanvas--container-height, 90%);
   transform: translateY(100%);
 }
 
-:host([transitiondirection="up"], [variant="overlay"]) > .canvas-container {
+:host([transition-direction="up"], [variant="overlay"]) > .canvas-container {
   z-index: 1001;
 }
 
-:host([open][transitiondirection="up"]) > .canvas-container {
+:host([open][transition-direction="up"]) > .canvas-container {
   transform: translateY(0);
 }
 
-:host([variant="pushcontent"]:not([transitiondirection="up"])) > .canvas-container {
+:host([variant="pushcontent"]:not([transition-direction="up"])) > .canvas-container {
   position: relative;
   height: 100%;
 }
@@ -104,7 +104,7 @@
 
 /* Tablet / Desktop */
 @media (min-width: 768px) {
-  :host([variant="pushcontent"]:not([transitiondirection="up"])) {
+  :host([variant="pushcontent"]:not([transition-direction="up"])) {
     flex: none; /* Prevent unwanted width changes in flex containers */
   }
 
@@ -113,16 +113,16 @@
     min-width: var(--z-offcanvas--container-width, 375px);
   }
 
-  :host([transitiondirection="up"]) > .canvas-container {
+  :host([transition-direction="up"]) > .canvas-container {
     width: 100%;
   }
 
-  :host([transitiondirection="right"]) > .canvas-container {
+  :host([transition-direction="right"]) > .canvas-container {
     right: auto;
     left: 0;
   }
 
-  :host([transitiondirection="left"]) > .canvas-container {
+  :host([transition-direction="left"]) > .canvas-container {
     right: 0;
     left: auto;
   }

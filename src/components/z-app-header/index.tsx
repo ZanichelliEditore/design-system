@@ -378,7 +378,7 @@ export class ZAppHeader implements ComponentInterface {
 
     return (
       <z-searchbar
-        htmlid="app-header-searchbar"
+        htmlId="app-header-searchbar"
         value={this.searchString}
         placeholder={this.searchPlaceholder}
         label={this.searchLabel}
@@ -443,7 +443,7 @@ export class ZAppHeader implements ComponentInterface {
       <z-offcanvas
         id="offcanvas-menu"
         variant={OffCanvasVariant.OVERLAY}
-        transitiondirection={TransitionDirection.RIGHT}
+        transitionDirection={TransitionDirection.RIGHT}
         open={this.drawerOpen}
         onCanvasOpenStatusChanged={(ev) => (this.drawerOpen = ev.detail)}
         onKeyDown={this.onOffcanvasKeydown}

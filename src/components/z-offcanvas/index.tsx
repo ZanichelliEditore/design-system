@@ -35,7 +35,7 @@ export class ZOffcanvas extends ReactiveControllerHost {
    * The `up` direction always show the `overlay`, also when the variant is `pushcontent`.
    */
   @Prop({reflect: true})
-  transitiondirection?: TransitionDirection = TransitionDirection.LEFT;
+  transitionDirection?: TransitionDirection = TransitionDirection.LEFT;
 
   /**
    * Skip the opening transition when the offcanvas is already open at the first render.
@@ -89,7 +89,7 @@ export class ZOffcanvas extends ReactiveControllerHost {
   @Watch("variant", {immediate: true})
   private handlePageScroll(): void {
     const overflow =
-      this.variant === OffCanvasVariant.OVERLAY || this.transitiondirection === TransitionDirection.UP
+      this.variant === OffCanvasVariant.OVERLAY || this.transitionDirection === TransitionDirection.UP
         ? "overflow-y"
         : "overflow-x";
 
@@ -144,7 +144,7 @@ export class ZOffcanvas extends ReactiveControllerHost {
             <slot name="canvasContent"></slot>
           </div>
         </div>
-        {(this.variant == OffCanvasVariant.OVERLAY || this.transitiondirection === TransitionDirection.UP) &&
+        {(this.variant == OffCanvasVariant.OVERLAY || this.transitionDirection === TransitionDirection.UP) &&
           this.showBackdrop && (
             <div
               class="backdrop"
