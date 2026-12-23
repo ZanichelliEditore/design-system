@@ -26,7 +26,7 @@ export class ZInput implements ComponentInterface {
 
   /** the id of the input element */
   @Prop()
-  htmlid = `id-${randomId()}`;
+  htmlId = `id-${randomId()}`;
 
   /** Input type */
   @Prop()
@@ -98,7 +98,7 @@ export class ZInput implements ComponentInterface {
 
   /** the input html title (optional) */
   @Prop()
-  htmltitle?: string;
+  htmlTitle?: string;
 
   /** the input status (optional): available for text, password, number, email, textarea */
   @Prop()
@@ -122,7 +122,7 @@ export class ZInput implements ComponentInterface {
 
   /** render clear icon when typing (optional): available for text */
   @Prop()
-  hasclearicon?: boolean = true;
+  hasClearIcon?: boolean = true;
 
   /** render icon (optional): available for text */
   @Prop()
@@ -178,7 +178,7 @@ export class ZInput implements ComponentInterface {
     const data = e.detail;
     switch (this.type) {
       case InputType.RADIO:
-        if (data.type === InputType.RADIO && data.name === this.name && data.id !== this.htmlid) {
+        if (data.type === InputType.RADIO && data.name === this.name && data.id !== this.htmlId) {
           this.checked = false;
         }
         break;
@@ -269,7 +269,7 @@ export class ZInput implements ComponentInterface {
 
   private emitInputCheck(checked: boolean): void {
     this.inputCheck.emit({
-      id: this.htmlid,
+      id: this.htmlId,
       checked: checked,
       type: this.type,
       name: this.name,
@@ -284,7 +284,7 @@ export class ZInput implements ComponentInterface {
 
   private emitInputFocus(): void {
     this.focused = true;
-    this.inputFocus.emit({id: this.htmlid});
+    this.inputFocus.emit({id: this.htmlId});
   }
 
   /** Emitted on input blur */
@@ -293,7 +293,7 @@ export class ZInput implements ComponentInterface {
 
   private emitInputBlur(): void {
     this.focused = false;
-    this.inputBlur.emit({id: this.htmlid});
+    this.inputBlur.emit({id: this.htmlId});
   }
 
   componentWillLoad(): void {
@@ -310,14 +310,14 @@ export class ZInput implements ComponentInterface {
 
   private getTextAttributes(): JSXBase.InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement> {
     return {
-      id: this.htmlid,
+      id: this.htmlId,
       name: this.name,
       placeholder: this.placeholder,
       value: this.value,
       disabled: this.disabled,
       readonly: this.readonly,
       required: this.required,
-      title: this.htmltitle,
+      title: this.htmlTitle,
       minlength: this.minlength,
       maxlength: this.maxlength,
       class: {
@@ -382,7 +382,7 @@ export class ZInput implements ComponentInterface {
       "aria-activedescendant": this.htmlAriaActivedescendant || undefined,
       "aria-describedby":
         this.htmlAriaDescribedby || this.inputHasMessage()
-          ? this.htmlAriaDescribedby || `${this.htmlid}-message`
+          ? this.htmlAriaDescribedby || `${this.htmlId}-message`
           : undefined,
       "aria-invalid": this.status === InputStatus.ERROR ? "true" : undefined,
       "aria-required": this.required ? "true" : undefined,
@@ -439,7 +439,7 @@ export class ZInput implements ComponentInterface {
     attr.class = {
       ...(attr.class as {[className: string]: boolean}),
       "has-icon": this.hasIcon(),
-      "has-clear-icon": this.hasclearicon && type != InputType.NUMBER,
+      "has-clear-icon": this.hasClearIcon && type != InputType.NUMBER,
       "hide-placeholder": !this.showPlaceholder(),
     };
 
@@ -472,8 +472,8 @@ export class ZInput implements ComponentInterface {
           [`label-${this.status}`]: !!this.status,
           "has-icon": this.hasIcon(),
         }}
-        id={`${this.htmlid}_label`}
-        htmlFor={this.htmlid}
+        id={`${this.htmlId}_label`}
+        htmlFor={this.htmlId}
       >
         {this.label}
       </label>
@@ -508,7 +508,7 @@ export class ZInput implements ComponentInterface {
 
   private renderResetIcon(): HTMLButtonElement {
     let hidden = false;
-    if (!this.hasclearicon || !this.value || this.disabled || this.readonly || this.type == InputType.NUMBER) {
+    if (!this.hasClearIcon || !this.value || this.disabled || this.readonly || this.type == InputType.NUMBER) {
       hidden = true;
     }
 
@@ -556,7 +556,7 @@ export class ZInput implements ComponentInterface {
 
     return (
       <z-input-message
-        html-id={`${this.htmlid}-message`}
+        html-id={`${this.htmlId}-message`}
         message={boolean(this.message) === true ? undefined : (this.message as string)}
         status={this.status}
         class={this.size}
@@ -625,7 +625,7 @@ export class ZInput implements ComponentInterface {
     return (
       <div class="checkbox-wrapper">
         <input
-          id={this.htmlid}
+          id={this.htmlId}
           type="checkbox"
           name={this.name}
           checked={this.indeterminate ? false : this.checked}
@@ -645,7 +645,7 @@ export class ZInput implements ComponentInterface {
         />
 
         <label
-          htmlFor={this.htmlid}
+          htmlFor={this.htmlId}
           class={{
             "checkbox-label": true,
             "after": this.labelPosition === LabelPosition.RIGHT,
@@ -671,7 +671,7 @@ export class ZInput implements ComponentInterface {
     return (
       <div class="radio-wrapper">
         <input
-          id={this.htmlid}
+          id={this.htmlId}
           type="radio"
           name={this.name}
           checked={this.checked}
@@ -686,7 +686,7 @@ export class ZInput implements ComponentInterface {
         />
 
         <label
-          htmlFor={this.htmlid}
+          htmlFor={this.htmlId}
           class={{
             "radio-label": true,
             "after": this.labelPosition === LabelPosition.RIGHT,

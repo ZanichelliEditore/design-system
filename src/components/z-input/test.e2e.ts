@@ -68,7 +68,7 @@ it("Test disabled ZInput should not change / emit inputChange event", async () =
 
 it("Test ZInput - input password - change hide/show icon on click", async () => {
   const page = await newE2EPage();
-  await page.setContent(`<z-input htmlid="checkid" type="password"></z-input>`);
+  await page.setContent(`<z-input html-id="checkid" type="password"></z-input>`);
   const iconButton = await page.find("z-input button.toggle-password-icon");
   const icon = await page.find("z-input button.toggle-password-icon z-icon");
   await iconButton.click();
@@ -83,7 +83,7 @@ it("Test ZInput - input password - change hide/show icon on click", async () => 
 it("Test ZInput - input password - change input type on icon click to show/hide password", async () => {
   const page = await newE2EPage();
   // Define a window.onCustomEvent function on the page.
-  await page.setContent(`<z-input htmlid="checkid" type="password"></z-input>`);
+  await page.setContent(`<z-input html-id="checkid" type="password"></z-input>`);
   const input = await page.find("z-input div.text-wrapper div input");
   const iconButton = await page.find("z-input button.toggle-password-icon");
 

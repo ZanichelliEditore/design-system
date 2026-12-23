@@ -5,11 +5,11 @@ describe("Suite test ZInfoBox", () => {
   it("Test render ZInfoBox closable", async () => {
     const page = await newSpecPage({
       components: [ZInfoBox],
-      html: `<z-info-box boxid="box" isclosable="true"></z-info-box>`,
+      html: `<z-info-box box-id="box" is-closable="true"></z-info-box>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-info-box boxid="box" isclosable id="box">
+      <z-info-box box-id="box" is-closable="true" id="box">
         <mock:shadow-root>
           <div class="main-content">
             <slot name="content"></slot>
@@ -26,11 +26,11 @@ describe("Suite test ZInfoBox", () => {
   it("Test render ZInfoBox non closable", async () => {
     const page = await newSpecPage({
       components: [ZInfoBox],
-      html: `<z-info-box isclosable="false"></z-info-box>`,
+      html: `<z-info-box is-closable="false"></z-info-box>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-info-box isclosable="false">
+      <z-info-box is-closable="false">
         <mock:shadow-root>
           <div class="main-content">
             <slot name="content"></slot>
@@ -54,7 +54,7 @@ describe("Suite test ZInfoBox", () => {
     });
 
     expect(page.root).toEqualHtml(`
-      <z-info-box isclosable>
+      <z-info-box is-closable>
         <mock:shadow-root>
           <div class="main-content">
             <slot name="content"></slot>
@@ -82,7 +82,7 @@ describe("Suite test ZInfoBox", () => {
     });
 
     expect(page.root).toEqualHtml(`
-      <z-info-box left-icon="info-filled" isclosable>
+      <z-info-box left-icon="info-filled" is-closable>
         <mock:shadow-root>
           <div class="main-content">
             <div class="left-icon">

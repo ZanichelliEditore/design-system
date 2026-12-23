@@ -17,7 +17,7 @@ const StoryMeta = {
     "--z-info-box--left-icon-color": getColorTokenArgConfig(),
   },
   args: {
-    "isclosable": true,
+    "isClosable": true,
     "--z-info-box--background-color": "var(--color-primary03)",
   },
 } satisfies Meta<ZInfoBoxStoriesArgs>;

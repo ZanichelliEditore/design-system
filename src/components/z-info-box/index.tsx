@@ -12,11 +12,11 @@ import {IconName} from "../../constants/iconset";
 export class ZInfoBox implements ComponentInterface {
   /** info box unique id */
   @Prop()
-  boxid: string;
+  boxId: string;
 
   /** render close icon */
   @Prop({reflect: true})
-  isclosable = true;
+  isClosable = true;
 
   /** Aria label for the close button */
   @Prop()
@@ -33,15 +33,15 @@ export class ZInfoBox implements ComponentInterface {
 
   /** emitted on close icon click */
   @Event()
-  infoBoxClose: EventEmitter<{boxid: string}>;
+  infoBoxClose: EventEmitter<{boxId: string}>;
 
   private emitInfoBoxClose(): void {
-    this.infoBoxClose.emit({boxid: this.boxid});
+    this.infoBoxClose.emit({boxId: this.boxId});
   }
 
   render(): HTMLDivElement {
     return (
-      <Host id={this.boxid}>
+      <Host id={this.boxId}>
         <div class="main-content">
           {this.leftIcon && (
             <div class="left-icon">
@@ -51,7 +51,7 @@ export class ZInfoBox implements ComponentInterface {
 
           <slot name="content" />
 
-          {this.isclosable && (
+          {this.isClosable && (
             <button
               class="close-button"
               aria-label={this.closeButtonAriaLabel}

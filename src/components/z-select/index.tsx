@@ -548,14 +548,14 @@ export class ZSelect implements ComponentInterface {
           "cursor-select": !this.autocomplete,
         }}
         id={`${this.htmlid}_input`}
-        htmlid={`${this.htmlid}_select_input`}
+        htmlId={`${this.htmlid}_select_input`}
         placeholder={this.placeholder}
         value={value}
         label={this.label}
         autocomplete="off"
         htmlAriaLabel={this.htmlAriaLabel || undefined}
         icon={this.isOpen ? "caret-up" : "caret-down"}
-        hasclearicon={false}
+        hasClearIcon={false}
         message={false}
         name={this.name}
         disabled={this.disabled}

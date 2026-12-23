@@ -524,10 +524,10 @@ export class ZCombobox implements ComponentInterface {
   private renderSearchInput(): ZInput {
     return (
       <z-input
-        htmlid={`${this.inputId}_search`}
+        htmlId={`${this.inputId}_search`}
         label={this.searchLabel}
         placeholder={this.searchPlaceholder}
-        htmltitle={this.searchTitle}
+        htmlTitle={this.searchTitle}
         type={this.inputType}
         value={this.searchValue}
         message={false}

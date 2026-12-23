@@ -350,7 +350,7 @@ export class ZPagination implements ComponentInterface {
                 this.goToPageValue = (ev.target as HTMLZInputElement).value;
               }}
               placeholder={this.currentPage.toString()}
-              hasclearicon={false}
+              hasClearIcon={false}
             ></z-input>
             <span>{`/${this.totalPages}`}</span>
           </form>
@@ -456,7 +456,7 @@ export class ZPagination implements ComponentInterface {
                 max={this.totalPages}
                 message={false}
                 placeholder="2"
-                hasclearicon={false}
+                hasClearIcon={false}
                 onInput={(ev: InputEvent) => {
                   this.goToPageValue = (ev.target as HTMLZInputElement).value;
                 }}

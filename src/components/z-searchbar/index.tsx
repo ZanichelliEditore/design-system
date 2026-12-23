@@ -424,7 +424,7 @@ export class ZSearchbar implements ComponentInterface {
         <div class="input-container">
           <z-input
             ref={(el) => (this.inputRef = el)}
-            htmlid={`input-${this.htmlid}`}
+            htmlId={`input-${this.htmlid}`}
             message={false}
             placeholder={this.placeholder}
             onStopTyping={(e: CustomEvent) => this.handleStopTyping(e)}

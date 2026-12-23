@@ -824,7 +824,7 @@ export namespace Components {
         /**
           * info box unique id
          */
-        "boxid": string;
+        "boxId": string;
         /**
           * Aria label for the close button
           * @default "Chiudi pannello informazioni"
@@ -834,7 +834,7 @@ export namespace Components {
           * render close icon
           * @default true
          */
-        "isclosable": boolean;
+        "isClosable": boolean;
         /**
           * Name of the icon to display on the top left of the info box. The icon's color will be inherited from the border color set through the `--z-info-box--border-color` CSS variable, if set. Otherwise it can be customized using the `--z-info-box--left-icon-color` CSS variable. If none of them is set, the icon will be colored using the `--color-primary01-icon` token.
          */
@@ -888,7 +888,7 @@ export namespace Components {
           * render clear icon when typing (optional): available for text
           * @default true
          */
-        "hasclearicon"?: boolean;
+        "hasClearIcon"?: boolean;
         /**
           * the input `aria-activedescendant` (optional): available for text, password, number, email
          */
@@ -918,18 +918,18 @@ export namespace Components {
          */
         "htmlAriaLabelledby"?: string;
         /**
+          * the id of the input element
+          * @default `id-${randomId()}`
+         */
+        "htmlId": string;
+        /**
           * the input `role`
          */
         "htmlRole"?: string;
         /**
-          * the id of the input element
-          * @default `id-${randomId()}`
-         */
-        "htmlid": string;
-        /**
           * the input html title (optional)
          */
-        "htmltitle"?: string;
+        "htmlTitle"?: string;
         /**
           * render icon (optional): available for text
          */
@@ -2647,7 +2647,7 @@ declare global {
         new (): HTMLZIconElement;
     };
     interface HTMLZInfoBoxElementEventMap {
-        "infoBoxClose": {boxid: string};
+        "infoBoxClose": {boxId: string};
     }
     interface HTMLZInfoBoxElement extends Components.ZInfoBox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLZInfoBoxElementEventMap>(type: K, listener: (this: HTMLZInfoBoxElement, ev: ZInfoBoxCustomEvent<HTMLZInfoBoxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4175,7 +4175,7 @@ declare namespace LocalJSX {
         /**
           * info box unique id
          */
-        "boxid"?: string;
+        "boxId"?: string;
         /**
           * Aria label for the close button
           * @default "Chiudi pannello informazioni"
@@ -4185,7 +4185,7 @@ declare namespace LocalJSX {
           * render close icon
           * @default true
          */
-        "isclosable"?: boolean;
+        "isClosable"?: boolean;
         /**
           * Name of the icon to display on the top left of the info box. The icon's color will be inherited from the border color set through the `--z-info-box--border-color` CSS variable, if set. Otherwise it can be customized using the `--z-info-box--left-icon-color` CSS variable. If none of them is set, the icon will be colored using the `--color-primary01-icon` token.
          */
@@ -4193,7 +4193,7 @@ declare namespace LocalJSX {
         /**
           * emitted on close icon click
          */
-        "onInfoBoxClose"?: (event: ZInfoBoxCustomEvent<{boxid: string}>) => void;
+        "onInfoBoxClose"?: (event: ZInfoBoxCustomEvent<{boxId: string}>) => void;
     }
     /**
      * Info reveal component.
@@ -4243,7 +4243,7 @@ declare namespace LocalJSX {
           * render clear icon when typing (optional): available for text
           * @default true
          */
-        "hasclearicon"?: boolean;
+        "hasClearIcon"?: boolean;
         /**
           * the input `aria-activedescendant` (optional): available for text, password, number, email
          */
@@ -4273,18 +4273,18 @@ declare namespace LocalJSX {
          */
         "htmlAriaLabelledby"?: string;
         /**
+          * the id of the input element
+          * @default `id-${randomId()}`
+         */
+        "htmlId"?: string;
+        /**
           * the input `role`
          */
         "htmlRole"?: string;
         /**
-          * the id of the input element
-          * @default `id-${randomId()}`
-         */
-        "htmlid"?: string;
-        /**
           * the input html title (optional)
          */
-        "htmltitle"?: string;
+        "htmlTitle"?: string;
         /**
           * render icon (optional): available for text
          */
@@ -5823,8 +5823,8 @@ declare namespace LocalJSX {
         "indicatorColor": string;
     }
     interface ZInfoBoxAttributes {
-        "boxid": string;
-        "isclosable": boolean;
+        "boxId": string;
+        "isClosable": boolean;
         "closeButtonAriaLabel": string;
         "leftIcon": IconName;
     }
@@ -5836,7 +5836,7 @@ declare namespace LocalJSX {
         "size": ControlSize;
     }
     interface ZInputAttributes {
-        "htmlid": string;
+        "htmlId": string;
         "type": InputType;
         "name": string;
         "label": string;
@@ -5854,13 +5854,13 @@ declare namespace LocalJSX {
         "checked": boolean;
         "indeterminate": boolean;
         "placeholder": string;
-        "htmltitle": string;
+        "htmlTitle": string;
         "status": InputStatus;
         "message": string;
         "labelPosition": LabelPosition;
         "autocomplete": string;
         "htmlRole": string;
-        "hasclearicon": boolean;
+        "hasClearIcon": boolean;
         "icon": string;
         "min": number;
         "minlength": number;
