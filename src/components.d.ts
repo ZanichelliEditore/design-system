@@ -1724,16 +1724,16 @@ export namespace Components {
           * the id of the input element
           * @default `id-${randomId()}`
          */
-        "htmlid": string;
+        "htmlId": string;
         /**
           * the input html title (optional)
          */
-        "htmltitle"?: string;
+        "htmlTitle"?: string;
         /**
           * When fixed, it occupies space and pushes down next elements.
           * @default false
          */
-        "isfixed"?: boolean;
+        "isFixed"?: boolean;
         /**
           * the input select options
          */
@@ -1755,7 +1755,7 @@ export namespace Components {
           * no result text message
           * @default "Nessun risultato"
          */
-        "noresultslabel"?: string;
+        "noResultsLabel"?: string;
         /**
           * the input placeholder (optional)
          */
@@ -1954,16 +1954,16 @@ export namespace Components {
         /**
           * toast notification closing timeout (ms)
          */
-        "autoclose"?: number;
+        "autoClose"?: number;
         /**
           * toggles closing button rendering
          */
-        "closebutton": boolean;
+        "closeButton": boolean;
         /**
           * toast notification draggable percentage
           * @default 80
          */
-        "draggablepercentage"?: number;
+        "draggablePercentage"?: number;
         /**
           * toast notification's title
          */
@@ -1972,16 +1972,16 @@ export namespace Components {
           * toast notification can be draggable
           * @default true
          */
-        "isdraggable"?: boolean;
+        "isDraggable"?: boolean;
         /**
           * toast notification's message
          */
         "message": string;
         /**
-          * toast notification autoclose can be paused
+          * toast notification autoClose can be paused
           * @default true
          */
-        "pauseonfocusloss"?: boolean;
+        "pauseOnFocusLoss"?: boolean;
         /**
           * toast notification animation type: slide-in-left, slide-in-right, slide-in-down, slide-in-up
          */
@@ -1996,7 +1996,7 @@ export namespace Components {
           * Set the entry position of new notification in the list
           * @default true
          */
-        "newestontop"?: boolean;
+        "newestOnTop"?: boolean;
         /**
           * Set the position of toast notification list - top-left, top-centre, top-right, bottom-left, bottom-centre, bottom-right
           * @default ToastNotificationPosition.TOP_RIGHT
@@ -2018,7 +2018,7 @@ export namespace Components {
           * HTML id attribute to set to the internal checkbox
           * @default `toggle-switch-id-${randomId()}`
          */
-        "htmlid": string;
+        "htmlId": string;
         /**
           * Label position
           * @default LabelPosition.LEFT
@@ -5167,16 +5167,16 @@ declare namespace LocalJSX {
           * the id of the input element
           * @default `id-${randomId()}`
          */
-        "htmlid"?: string;
+        "htmlId"?: string;
         /**
           * the input html title (optional)
          */
-        "htmltitle"?: string;
+        "htmlTitle"?: string;
         /**
           * When fixed, it occupies space and pushes down next elements.
           * @default false
          */
-        "isfixed"?: boolean;
+        "isFixed"?: boolean;
         /**
           * the input select options
          */
@@ -5198,7 +5198,7 @@ declare namespace LocalJSX {
           * no result text message
           * @default "Nessun risultato"
          */
-        "noresultslabel"?: string;
+        "noResultsLabel"?: string;
         /**
           * Emitted on select option selection, returns select id, selected item id
          */
@@ -5409,16 +5409,16 @@ declare namespace LocalJSX {
         /**
           * toast notification closing timeout (ms)
          */
-        "autoclose"?: number;
+        "autoClose"?: number;
         /**
           * toggles closing button rendering
          */
-        "closebutton"?: boolean;
+        "closeButton"?: boolean;
         /**
           * toast notification draggable percentage
           * @default 80
          */
-        "draggablepercentage"?: number;
+        "draggablePercentage"?: number;
         /**
           * toast notification's title
          */
@@ -5427,7 +5427,7 @@ declare namespace LocalJSX {
           * toast notification can be draggable
           * @default true
          */
-        "isdraggable"?: boolean;
+        "isDraggable"?: boolean;
         /**
           * toast notification's message
          */
@@ -5437,10 +5437,10 @@ declare namespace LocalJSX {
          */
         "onToastClose"?: (event: ZToastNotificationCustomEvent<any>) => void;
         /**
-          * toast notification autoclose can be paused
+          * toast notification autoClose can be paused
           * @default true
          */
-        "pauseonfocusloss"?: boolean;
+        "pauseOnFocusLoss"?: boolean;
         /**
           * toast notification animation type: slide-in-left, slide-in-right, slide-in-down, slide-in-up
          */
@@ -5455,7 +5455,7 @@ declare namespace LocalJSX {
           * Set the entry position of new notification in the list
           * @default true
          */
-        "newestontop"?: boolean;
+        "newestOnTop"?: boolean;
         /**
           * Set the position of toast notification list - top-left, top-centre, top-right, bottom-left, bottom-centre, bottom-right
           * @default ToastNotificationPosition.TOP_RIGHT
@@ -5477,7 +5477,7 @@ declare namespace LocalJSX {
           * HTML id attribute to set to the internal checkbox
           * @default `toggle-switch-id-${randomId()}`
          */
-        "htmlid"?: string;
+        "htmlId"?: string;
         /**
           * Label position
           * @default LabelPosition.LEFT
@@ -6034,7 +6034,7 @@ declare namespace LocalJSX {
         "variant": ButtonVariant;
     }
     interface ZSelectAttributes {
-        "htmlid": string;
+        "htmlId": string;
         "items": SelectItem[] | string;
         "name": string;
         "label": string;
@@ -6043,15 +6043,15 @@ declare namespace LocalJSX {
         "readonly": boolean;
         "required": boolean;
         "placeholder": string;
-        "htmltitle": string;
+        "htmlTitle": string;
         "status": InputStatus;
         "message": string;
         "autocomplete": boolean;
-        "noresultslabel": string;
+        "noResultsLabel": string;
         "hasGroupItems": boolean;
         "hasTreeItems": boolean;
         "showChildrenOfMatchingParent": boolean;
-        "isfixed": boolean;
+        "isFixed": boolean;
         "resetItem": string;
         "size": ControlSize;
     }
@@ -6099,23 +6099,23 @@ declare namespace LocalJSX {
     interface ZToastNotificationAttributes {
         "heading": string;
         "message": string;
-        "closebutton": boolean;
-        "autoclose": number;
-        "pauseonfocusloss": boolean;
+        "closeButton": boolean;
+        "autoClose": number;
+        "pauseOnFocusLoss": boolean;
         "type": ToastNotification;
-        "isdraggable": boolean;
-        "draggablepercentage": number;
+        "isDraggable": boolean;
+        "draggablePercentage": number;
         "transition": ToastNotificationTransition;
     }
     interface ZToastNotificationListAttributes {
         "position": ToastNotificationPosition;
-        "newestontop": boolean;
+        "newestOnTop": boolean;
     }
     interface ZToggleSwitchAttributes {
         "disabled": boolean;
         "labelPosition": LabelPosition;
         "checked": boolean;
-        "htmlid": string;
+        "htmlId": string;
     }
     interface ZToolAttributes {
         "icon": IconName;

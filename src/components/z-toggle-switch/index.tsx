@@ -23,7 +23,7 @@ export class ZToggleSwitch implements ComponentInterface {
 
   /** HTML id attribute to set to the internal checkbox */
   @Prop()
-  htmlid = `toggle-switch-id-${randomId()}`;
+  htmlId = `toggle-switch-id-${randomId()}`;
 
   /** Toggle click event */
   @Event()
@@ -31,7 +31,7 @@ export class ZToggleSwitch implements ComponentInterface {
 
   private emitToggleClick(): void {
     this.toggleClick.emit({
-      id: this.htmlid,
+      id: this.htmlId,
       checked: this.checked,
     });
   }
@@ -49,14 +49,14 @@ export class ZToggleSwitch implements ComponentInterface {
     return (
       <Host>
         <input
-          id={this.htmlid}
+          id={this.htmlId}
           type="checkbox"
           checked={this.checked}
           disabled={this.disabled}
           onChange={this.handleClick.bind(this)}
         />
         <label
-          htmlFor={this.htmlid}
+          htmlFor={this.htmlId}
           class={{
             [this.labelPosition]: true,
             disabled: this.disabled,

@@ -21,11 +21,11 @@ describe("Suite test ZToastNotificationList", () => {
   it("Test render ZToastNotificationList vuoto con props", async () => {
     const page = await newSpecPage({
       components: [ZToastNotificationList],
-      html: `<z-toast-notification-list newestontop="false" position="top-centre"></z-toast-notification-list>`,
+      html: `<z-toast-notification-list newest-on-top="false" position="top-centre"></z-toast-notification-list>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-toast-notification-list newestontop="false" position="top-centre">
+      <z-toast-notification-list newest-on-top="false" position="top-centre">
         <mock:shadow-root>
             <slot name="toasts"></slot>
         </mock:shadow-root>
@@ -38,10 +38,10 @@ describe("Suite test ZToastNotificationList", () => {
       components: [ZToastNotificationList],
       html: `<z-toast-notification-list position="top-centre">
         <z-toast-notification type="error" heading="Notification" message="Senza pulsante."
-            transition="slide-in-up" draggablepercentage="50" closebutton>
+            transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
         <z-toast-notification type="error" heading="Notification" message="Senza pulsante."
-            transition="slide-in-up" draggablepercentage="50" closebutton>
+            transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
       </z-toast-notification-list>`,
     });
@@ -52,10 +52,10 @@ describe("Suite test ZToastNotificationList", () => {
             <slot name="toasts"></slot>
         </mock:shadow-root>
         <z-toast-notification type="error" heading="Notification" message="Senza pulsante."
-          transition="slide-in-up" draggablepercentage="50" closebutton>
+          transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
         <z-toast-notification type="error" heading="Notification" message="Senza pulsante."
-          transition="slide-in-up" draggablepercentage="50" closebutton>
+          transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
       </z-toast-notification-list>
     `);

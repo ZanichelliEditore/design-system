@@ -34,15 +34,15 @@ export class ZToastNotification implements ComponentInterface {
 
   /** toggles closing button rendering */
   @Prop()
-  closebutton: boolean;
+  closeButton: boolean;
 
   /** toast notification closing timeout (ms) */
   @Prop()
-  autoclose?: number;
+  autoClose?: number;
 
-  /** toast notification autoclose can be paused */
+  /** toast notification autoClose can be paused */
   @Prop()
-  pauseonfocusloss?: boolean = true;
+  pauseOnFocusLoss?: boolean = true;
 
   /** toast notification type: dark, light, accent, error, success, warning */
   @Prop()
@@ -50,11 +50,11 @@ export class ZToastNotification implements ComponentInterface {
 
   /** toast notification can be draggable*/
   @Prop()
-  isdraggable?: boolean = true;
+  isDraggable?: boolean = true;
 
   /** toast notification draggable percentage*/
   @Prop()
-  draggablepercentage?: number = 80;
+  draggablePercentage?: number = 80;
 
   /** toast notification animation type: slide-in-left, slide-in-right, slide-in-down, slide-in-up*/
   @Prop()
@@ -81,7 +81,7 @@ export class ZToastNotification implements ComponentInterface {
 
   private isCloseEventCalled = false;
 
-  @Watch("isdraggable")
+  @Watch("isDraggable")
   watchPropIsdraggable(newValue: boolean): void {
     if (newValue) {
       this.sliderManager.get("pan").set({enable: true});
@@ -90,15 +90,15 @@ export class ZToastNotification implements ComponentInterface {
     }
   }
 
-  @Watch("autoclose")
+  @Watch("autoClose")
   watchPropAutoclose(newValue: number): void {
     clearTimeout(this.timeoutHandle);
     this.startClosingTimeout(newValue);
   }
 
-  @Watch("pauseonfocusloss")
+  @Watch("pauseOnFocusLoss")
   watchPropPauseonfocusloss(newValue: boolean): void {
-    if (this.autoclose) {
+    if (this.autoClose) {
       if (newValue) {
         document.addEventListener("visibilitychange", this.visibilityChangeEventHandler);
       } else {
@@ -132,8 +132,8 @@ export class ZToastNotification implements ComponentInterface {
   }
 
   private validateAutoclose(): void {
-    if (!this.autoclose && !this.closebutton) {
-      console.error("At least one between autoclose and closebutton must be present");
+    if (!this.autoClose && !this.closeButton) {
+      console.error("At least one between autoClose and closeButton must be present");
     }
   }
 
@@ -167,7 +167,7 @@ export class ZToastNotification implements ComponentInterface {
       this.hostElement.style.opacity = `${100 - Math.abs(this.percentage)}%`;
       if (e.eventType === Hammer.DIRECTION_LEFT || e.eventType === Hammer.DIRECTION_RIGHT) {
         this.hostElement.style.transform = translateObj.translate;
-        if (Math.abs(this.percentage) > this.draggablepercentage && !this.isCloseEventCalled) {
+        if (Math.abs(this.percentage) > this.draggablePercentage && !this.isCloseEventCalled) {
           this.isCloseEventCalled = true;
           this.close(
             e.direction === Hammer.DIRECTION_LEFT
@@ -178,7 +178,7 @@ export class ZToastNotification implements ComponentInterface {
         }
       }
 
-      if (e.isFinal && Math.abs(this.percentage) < this.draggablepercentage) {
+      if (e.isFinal && Math.abs(this.percentage) < this.draggablePercentage) {
         this.hostElement.style.transform = translateObj.translateBack;
         this.hostElement.style.transition = "all 1s";
         this.hostElement.style.opacity = "100%";
@@ -188,9 +188,9 @@ export class ZToastNotification implements ComponentInterface {
   }
 
   private onFocus(): void {
-    let time = this.autoclose;
+    let time = this.autoClose;
     if (this.elapsedTime) {
-      time = this.autoclose - this.elapsedTime;
+      time = this.autoClose - this.elapsedTime;
     }
     if (time > 0) {
       this.startClosingTimeout(time);
@@ -218,16 +218,16 @@ export class ZToastNotification implements ComponentInterface {
 
   componentDidLoad(): void {
     this.startTime = Date.now();
-    if (this.autoclose) {
-      if (this.pauseonfocusloss) {
+    if (this.autoClose) {
+      if (this.pauseOnFocusLoss) {
         document.addEventListener("visibilitychange", this.visibilityChangeEventHandler);
       }
       if (!this.transition) {
-        this.startClosingTimeout(this.autoclose);
+        this.startClosingTimeout(this.autoClose);
       }
     }
 
-    if (this.isdraggable) {
+    if (this.isDraggable) {
       this.handleSlideOutDragAnimation();
     }
   }
@@ -238,8 +238,8 @@ export class ZToastNotification implements ComponentInterface {
         style={{"--percentuale": `${this.percentage}%`}}
         class={{[this.transition]: !!this.transition, [this.type]: !!this.type}}
         onAnimationEnd={(e: AnimationEvent) => {
-          if (this.autoclose && e.animationName.includes("slidein")) {
-            this.startClosingTimeout(this.autoclose);
+          if (this.autoClose && e.animationName.includes("slidein")) {
+            this.startClosingTimeout(this.autoClose);
           }
           if (e.animationName.includes("slideout")) {
             this.hostElement.parentNode.removeChild(this.hostElement);
@@ -264,7 +264,7 @@ export class ZToastNotification implements ComponentInterface {
               />
             </div>
           </div>
-          {this.closebutton && (
+          {this.closeButton && (
             <button
               class="close-button"
               aria-label="Chiudi notifica"

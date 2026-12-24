@@ -171,7 +171,7 @@ export const LongText = {
             placeholder="select placeholder"
             message="helper text"
             autocomplete={false}
-            noresultslabel="Nessun risultato"
+            noResultsLabel="Nessun risultato"
           ></z-select>
         </div>
       </z-modal>

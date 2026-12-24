@@ -5,11 +5,11 @@ describe("Suite test ZToastNotification", () => {
   it("Test render ZToastNotification vuoto", async () => {
     const page = await newSpecPage({
       components: [ZToastNotification],
-      html: `<z-toast-notification isdraggable="false" autoclose="300"></z-toast-notification>`,
+      html: `<z-toast-notification is-draggable="false" auto-close="300"></z-toast-notification>`,
     });
 
     expect(page.root).toEqualHtml(`
-      <z-toast-notification isdraggable="false" style="--percentuale: 0%;" autoclose="300">
+      <z-toast-notification is-draggable="false" style="--percentuale: 0%;" auto-close="300">
         <mock:shadow-root>
           <div class="toast-notification-container">
             <div class="toast-notification-content">
@@ -28,30 +28,30 @@ describe("Suite test ZToastNotification", () => {
     `);
   });
 
-  it("Test render ZToastNotification con props e closebutton", async () => {
+  it("Test render ZToastNotification con props e closeButton", async () => {
     const page = await newSpecPage({
       components: [ZToastNotification],
       html: `<z-toast-notification
         heading="Titolo"
         type="dark"
         message="descrizione della notifica"
-        isdraggable="false"
-        closebutton="true"
+        is-draggable="false"
+        close-button="true"
         transition="slide-in-down"
-        draggablepercentage="10"
+        draggable-percentage="10"
       ></z-toast-notification>`,
     });
 
     expect(page.root).toEqualHtml(`
       <z-toast-notification
         class="slide-in-down dark"
-        closebutton="true"
-        draggablepercentage="10"
+        close-button="true"
+        draggable-percentage="10"
         heading="Titolo"
         message="descrizione della notifica"
         transition="slide-in-down"
         type="dark"
-        isdraggable="false"
+        is-draggable="false"
         style="--percentuale: 0%;"
       >
         <mock:shadow-root>
@@ -89,10 +89,10 @@ describe("Suite test ZToastNotification", () => {
         heading="Titolo"
         type="dark"
         message="descrizione della notifica"
-        closebutton="true"
+        close-button="true"
         transition="slide-in-down"
-        isdraggable="false"
-        draggablepercentage="10"
+        is-draggable="false"
+        draggable-percentage="10"
       >
         <z-button slot="button">button</z-button>
       </z-toast-notification>`,
@@ -101,13 +101,13 @@ describe("Suite test ZToastNotification", () => {
     expect(page.root).toEqualHtml(`
       <z-toast-notification
         class="slide-in-down dark"
-        closebutton="true"
-        draggablepercentage="10"
+        close-button="true"
+        draggable-percentage="10"
         heading="Titolo"
         message="descrizione della notifica"
         transition="slide-in-down"
         type="dark"
-        isdraggable="false"
+        is-draggable="false"
         style="--percentuale: 0%;"
       >
         <mock:shadow-root>

@@ -15,11 +15,11 @@ export class ZToastNotificationList implements ComponentInterface {
 
   /**Set the entry position of new notification in the list */
   @Prop()
-  newestontop?: boolean = true;
+  newestOnTop?: boolean = true;
 
   private notificationArray: Element[] = [];
 
-  @Watch("newestontop")
+  @Watch("newestOnTop")
   watchPropNewestontop(newValue: boolean): void {
     this.hostElement.append(...this.notificationArray.reverse());
     if (newValue) {
@@ -30,7 +30,7 @@ export class ZToastNotificationList implements ComponentInterface {
   }
 
   componentWillLoad(): void {
-    if (this.newestontop) {
+    if (this.newestOnTop) {
       this.handleNewestOnTop();
     }
   }

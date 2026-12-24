@@ -174,7 +174,7 @@ describe("z-select test end2end", () => {
       <z-select
         items='[{"id":"item_1","selected":false,"name":"item_1"},{"id":"item_2","selected":false,"name":"item_2"},{"id":"item_3","selected":false,"name":"item_3"}]'
         label="this is the label"
-        htmlid="test"
+        html-id="test"
       ></z-select>
     `);
 

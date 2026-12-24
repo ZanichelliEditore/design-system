@@ -24,7 +24,7 @@ export class ZSelect implements ComponentInterface {
 
   /** the id of the input element */
   @Prop()
-  htmlid = `id-${randomId()}`;
+  htmlId = `id-${randomId()}`;
 
   /** the input select options */
   @Prop()
@@ -60,7 +60,7 @@ export class ZSelect implements ComponentInterface {
 
   /** the input html title (optional) */
   @Prop()
-  htmltitle?: string;
+  htmlTitle?: string;
 
   /** the input status (optional) */
   @Prop()
@@ -76,7 +76,7 @@ export class ZSelect implements ComponentInterface {
 
   /** no result text message */
   @Prop()
-  noresultslabel?: string = "Nessun risultato";
+  noResultsLabel?: string = "Nessun risultato";
 
   /** */
   @Prop()
@@ -92,7 +92,7 @@ export class ZSelect implements ComponentInterface {
 
   /** When fixed, it occupies space and pushes down next elements. */
   @Prop()
-  isfixed?: boolean = false;
+  isFixed?: boolean = false;
 
   /** */
   @Prop()
@@ -163,7 +163,7 @@ export class ZSelect implements ComponentInterface {
 
   private emitOptionSelect(): void {
     this.optionSelect.emit({
-      id: this.htmlid,
+      id: this.htmlId,
       selected: this.getSelectedValue(),
     });
   }
@@ -174,7 +174,7 @@ export class ZSelect implements ComponentInterface {
 
   private emitResetSelect(): void {
     this.resetSelect.emit({
-      id: this.htmlid,
+      id: this.htmlId,
     });
   }
 
@@ -205,15 +205,15 @@ export class ZSelect implements ComponentInterface {
   }
 
   private getOptionId(item: SelectItem): string {
-    return `${this.htmlid}_key_${item.id ? encodeString(`${item.id}`) : encodeString(`${item.name}`)}`;
+    return `${this.htmlId}_key_${item.id ? encodeString(`${item.id}`) : encodeString(`${item.name}`)}`;
   }
 
   private getResetOptionId(): string {
-    return `${this.htmlid}_key_reset`;
+    return `${this.htmlId}_key_reset`;
   }
 
   private getMessageId(): string {
-    return `${this.htmlid}_message`;
+    return `${this.htmlId}_message`;
   }
 
   private getGroupedItems(): [string, SelectItem[]][] {
@@ -467,7 +467,7 @@ export class ZSelect implements ComponentInterface {
       document.removeEventListener("click", this.handleSelectFocus);
       document.removeEventListener("keyup", this.handleSelectFocus);
       if (selfFocusOnClose) {
-        (this.host.querySelector(`#${this.htmlid}_select_input`) as HTMLInputElement)?.focus();
+        (this.host.querySelector(`#${this.htmlId}_select_input`) as HTMLInputElement)?.focus();
       }
 
       if (this.selectedItem && this.searchString) {
@@ -508,7 +508,7 @@ export class ZSelect implements ComponentInterface {
 
     if (
       !getElementTree(clickedElement).find(
-        (elem: HTMLElement) => elem.nodeName.toLowerCase() === "z-input" && elem.id === `${this.htmlid}_input`
+        (elem: HTMLElement) => elem.nodeName.toLowerCase() === "z-input" && elem.id === `${this.htmlId}_input`
       )
     ) {
       const zSelect = getElementTree(clickedElement).find((e) => e.nodeName === "Z-SELECT");
@@ -547,8 +547,8 @@ export class ZSelect implements ComponentInterface {
           "active-select": this.isOpen,
           "cursor-select": !this.autocomplete,
         }}
-        id={`${this.htmlid}_input`}
-        htmlId={`${this.htmlid}_select_input`}
+        id={`${this.htmlId}_input`}
+        htmlId={`${this.htmlId}_select_input`}
         placeholder={this.placeholder}
         value={value}
         label={this.label}
@@ -566,7 +566,7 @@ export class ZSelect implements ComponentInterface {
         role="combobox"
         html-aria-describedby={this.hasMessage() ? this.getMessageId() : undefined}
         html-aria-expanded={this.isOpen ? "true" : "false"}
-        html-aria-controls={`${this.htmlid}_list`}
+        html-aria-controls={`${this.htmlId}_list`}
         html-aria-activedescendant={this.isOpen ? this.focusedItemId : ""}
         html-aria-autocomplete={this.hasAutocomplete() ? "list" : undefined}
         onClick={(e: MouseEvent) => this.handleInputClick(e)}
@@ -588,14 +588,14 @@ export class ZSelect implements ComponentInterface {
         <div
           class={{
             "ul-scroll-wrapper": true,
-            "fixed": this.isfixed,
+            "fixed": this.isFixed,
           }}
         >
           <z-list
             role="listbox"
             aria-label={this.htmlAriaLabel || this.label}
             tabindex={this.disabled || this.readonly || !this.isOpen ? -1 : 0}
-            id={`${this.htmlid}_list`}
+            id={`${this.htmlId}_list`}
             aria-multiselectable={false}
             size={this.listSizeType()}
             class={{
@@ -807,12 +807,12 @@ export class ZSelect implements ComponentInterface {
         <z-list-group
           divider-type={index === entries.length - 1 ? undefined : ListDividerType.ELEMENT}
           hasTreeItems={true}
-          aria-labelledby={`${this.htmlid}_tree_${index}`}
+          aria-labelledby={`${this.htmlId}_tree_${index}`}
         >
           <span
             class="body-3-sb z-list-group-title"
             slot="header-title"
-            id={`${this.htmlid}_tree_${index}`}
+            id={`${this.htmlId}_tree_${index}`}
             aria-hidden="true"
           >
             {category}
@@ -843,12 +843,12 @@ export class ZSelect implements ComponentInterface {
       return (
         <z-list-group
           divider-type={ListDividerType.ELEMENT}
-          aria-labelledby={`${this.htmlid}_group_${index}`}
+          aria-labelledby={`${this.htmlId}_group_${index}`}
         >
           <span
             class="body-3-sb z-list-group-title"
             slot="header-title"
-            id={`${this.htmlid}_group_${index}`}
+            id={`${this.htmlId}_group_${index}`}
             aria-hidden="true"
           >
             {key}
@@ -871,7 +871,7 @@ export class ZSelect implements ComponentInterface {
         htmlTabindex={null}
         role="presentation"
       >
-        {this.noresultslabel}
+        {this.noResultsLabel}
       </z-list-element>
     );
   }

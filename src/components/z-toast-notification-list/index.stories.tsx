@@ -12,7 +12,7 @@ const template = (
   <div class="z-toast-notification-container">
     <z-toast-notification-list
       position={args.position}
-      newestontop={args.newestontop}
+      newestOnTop={args.newestOnTop}
     >
       {slottedMessage ? (
         <z-toast-notification
@@ -20,9 +20,9 @@ const template = (
           type={ToastNotification.DARK}
           heading="Notification"
           transition={notificationTransition}
-          draggablepercentage={50}
-          autoclose={18000}
-          closebutton
+          draggablePercentage={50}
+          autoClose={18000}
+          closeButton
         >
           {slottedMessage}
         </z-toast-notification>
@@ -33,9 +33,9 @@ const template = (
           heading="Notification"
           message="Autoclose 18s."
           transition={notificationTransition}
-          draggablepercentage={50}
-          autoclose={18000}
-          closebutton
+          draggablePercentage={50}
+          autoClose={18000}
+          closeButton
         ></z-toast-notification>
       )}
 
@@ -45,8 +45,8 @@ const template = (
         heading="Notification"
         message="Senza pulsante."
         transition={notificationTransition}
-        draggablepercentage={50}
-        closebutton
+        draggablePercentage={50}
+        closeButton
       ></z-toast-notification>
       <z-toast-notification
         slot="toasts"
@@ -54,8 +54,8 @@ const template = (
         heading="Notification"
         message="Con pulsante"
         transition={notificationTransition}
-        draggablepercentage={50}
-        closebutton
+        draggablePercentage={50}
+        closeButton
       >
         <z-button
           slot="button"
@@ -80,7 +80,7 @@ const StoryMeta = {
     },
   },
   args: {
-    newestontop: true,
+    newestOnTop: true,
   },
   render: (args) => template(args),
 } satisfies Meta<ZToastNotificationList>;

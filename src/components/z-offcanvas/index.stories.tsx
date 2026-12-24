@@ -203,7 +203,7 @@ export const WithNestedComponents = {
           <z-select
             resetItem="Tutte le aree"
             ariaLabel="Filtra i risultati in base all’area del catalogo"
-            htmlid="search-categories-1"
+            htmlId="search-categories-1"
             message={false}
             placeholder="Seleziona un’area"
             items={[

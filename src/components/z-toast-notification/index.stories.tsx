@@ -26,12 +26,12 @@ const StoryMeta = {
   args: {
     heading: "Titolo",
     message: "Questo è un messaggio di prova.",
-    closebutton: true,
-    autoclose: undefined,
-    pauseonfocusloss: false,
+    closeButton: true,
+    autoClose: undefined,
+    pauseOnFocusLoss: false,
     type: ToastNotification.DARK,
-    isdraggable: true,
-    draggablepercentage: 80,
+    isDraggable: true,
+    draggablePercentage: 80,
   },
   render: (args) => (
     <div class="toast-container">
@@ -64,7 +64,7 @@ export const SlideInLeft = {
 export const SlideInDownNoCloseButton = {
   args: {
     transition: ToastNotificationTransition.SLIDE_IN_DOWN,
-    closebutton: false,
+    closeButton: false,
   },
 } satisfies Story;
 

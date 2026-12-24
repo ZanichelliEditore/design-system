@@ -20,7 +20,7 @@ describe("z-toast-notification-list test end2end", () => {
     await page.setContent(`
       <z-toast-notification-list position="bottom-centre">
         <z-toast-notification slot="toasts" type="dark" heading="Notification" message="Senza pulsante."
-          transition="slide-in-up" draggablepercentage="50" closebutton>
+          transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
       </z-toast-notification-list>
     `);
@@ -43,7 +43,7 @@ describe("z-toast-notification-list test end2end", () => {
     await page.setContent(`
       <z-toast-notification-list position="bottom-centre">
         <z-toast-notification slot="toasts" type="dark" heading="Notification" message="Senza pulsante."
-          transition="slide-in-up" draggablepercentage="50" closebutton>
+          transition="slide-in-up" draggable-percentage="50" close-button>
         </z-toast-notification>
       </z-toast-notification-list>
     `);
@@ -67,7 +67,7 @@ describe("z-toast-notification-list test end2end", () => {
     await page.setContent(`
     <z-toast-notification-list position="bottom-centre">
       <z-toast-notification slot="toasts" type="dark" heading="Notification" message="Senza pulsante."
-        transition="slide-in-up" draggablepercentage="50" closebutton autoclose="1000">
+        transition="slide-in-up" draggable-percentage="50" close-button auto-close="1000">
       </z-toast-notification>
     </z-toast-notification-list>`);
 
@@ -88,7 +88,7 @@ describe("z-toast-notification-list test end2end", () => {
     await page.setContent(`
     <z-toast-notification-list position="bottom-centre">
       <z-toast-notification slot="toasts" type="dark" heading="Notification" message="Senza pulsante."
-        transition="slide-in-up" draggablepercentage="50" closebutton autoclose="1000">
+        transition="slide-in-up" draggable-percentage="50" close-button auto-close="1000">
       </z-toast-notification>
     </z-toast-notification-list>`);
 
